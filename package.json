@@ -1,0 +1,7 @@
+{
+  "name": "ticketing-calendar",
+  "private": true,
+  "type": "module",
+  "scripts": { "update": "node scripts/update.mjs", "test": "node --test" },
+  "dependencies": { "playwright-core": "1.63.0" }
+}

@@ -1,0 +1,59 @@
+name: 달력 업데이트
+on:
+  schedule: # GitHub 시계는 UTC. 늦게 시작하는 일이 잦아 8:20·17:20보다 일찍 시작하고, 알림은 제시각에 예약해요.
+    - cron: '52 22 * * *' # 한국 07:52
+    - cron: '52 7 * * *'  # 한국 16:52
+  workflow_dispatch:
+    inputs:
+      test: { description: 테스트 알림 보내기, type: boolean, default: true }
+      digest: { description: 요약 알림도 보내기, type: boolean, default: false }
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/**', 'data/curated.json', 'data/watch.json', '.github/workflows/update.yml', 'package.json']
+permissions: { contents: write }
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund --no-package-lock
+      - run: npm test
+      - name: 예매처 수집, 달력 만들기, 알림 예약
+        id: run
+        run: node scripts/update.mjs
+        env:
+          RUN_KIND: ${{ github.event_name }}
+          SEND_TEST: ${{ inputs.test }}
+          SEND_DIGEST: ${{ inputs.digest }}
+          NTFY_TOPIC: ${{ github.ref == 'refs/heads/main' && secrets.NTFY_TOPIC || '' }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+      - name: 결과 저장
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json site/data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "달력 업데이트 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push
+      - uses: actions/upload-pages-artifact@v5
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        with: { path: site }
+      - name: 실패 알림
+        if: ${{ failure() && github.ref == 'refs/heads/main' }}
+        env: { NTFY_TOPIC: "${{ secrets.NTFY_TOPIC }}" }
+        run: |
+          [ -z "$NTFY_TOPIC" ] || curl -sf -o /dev/null -H "Title: Ticket calendar" -d "이번 달력 업데이트에 문제가 있었어요. 예매처에서 직접 확인해 주세요." "https://ntfy.sh/$NTFY_TOPIC"
+  deploy:
+    needs: update
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,19 @@
+import fs from 'node:fs';
+import { build } from './lib.mjs';
+const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (e.code === 'ENOENT' && d !== undefined) return d; throw e; } };
+const lines = []; const log = s => { console.log(s); lines.push(s); };
+
+const curated = read('data/curated.json'), watch = read('data/watch.json', {}), state = read('data/state.json', { items: {}, sig: {}, scheduled: {} });
+const skip = process.argv.includes('--no-collect'), slot = process.env.RUN_KIND === 'schedule';
+let { items } = state, sources = state.sources || {};
+if (!skip) { const { collect } = await import('./collect.mjs'); ({ items, sources } = await collect(state, watch, log)); }
+
+const { data, sig, dropped } = build({ curated, items, watch, prev: state.sig, sources });
+fs.writeFileSync('site/data.json', JSON.stringify(data));
+log(`달력: ${data.E.length}건 (새로 ${data.E.filter(e => e.f === 'new').length}, 변경 ${data.E.filter(e => e.f === 'chg').length}), 뺀 것 ${dropped.length}건`);
+
+const { notify } = await import('./notify.mjs');
+const scheduled = await notify(data, state.scheduled || {}, watch, { withDigest: slot || process.env.SEND_DIGEST === 'true', test: process.env.SEND_TEST === 'true', log });
+const sorted = Object.fromEntries(Object.entries(items).sort(([a], [b]) => a.localeCompare(b)));
+fs.writeFileSync('data/state.json', JSON.stringify({ updated: data.UPDATED, sources, log: lines, scheduled, sig, items: sorted, dropped }, null, 1) + '\n');
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### 티켓팅 달력\n${lines.map(x => '- ' + x).join('\n')}\n\n<details><summary>달력에 넣지 않은 오픈 ${dropped.length}건</summary>\n\n${dropped.map(([k, n, w]) => `- ${n.replace(/[<>|]/g, ' ')} (${w})`).join('\n')}\n</details>\n`);
