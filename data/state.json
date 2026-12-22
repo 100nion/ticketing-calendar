@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 13:51",
+ "updated": "2026-12-22 13:53",
  "sources": {
   "ml": {
    "ok": false,
@@ -7,7 +7,6 @@
   }
  },
  "log": [
-  "ml: 실패 — page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://ticket.melon.com/csoon/index.htm#orderType=2&pageIndex=1&schGcode=GENRE_ALL&schText=&schDt= (응답 423)",
   "달력: 39건 (새로 0, 변경 0), 뺀 것 16건",
   "알림: NTFY_TOPIC이 아직 없어서 건너뜀"
  ],
