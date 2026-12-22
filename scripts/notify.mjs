@@ -3,13 +3,13 @@ import { digest, alarms } from './lib.mjs';
 const HOME = process.env.SITE_URL || 'https://100nion.github.io/ticketing-calendar/';
 const nap = ms => new Promise(r => setTimeout(r, ms));
 
-export async function notify(data, scheduled, watch, { withDigest, test, now = Date.now(), log = console.log, send = post } = {}) {
+export async function notify(data, scheduled, watch, { withDigest, fresh, test, now = Date.now(), log = console.log, send = post } = {}) {
   const topic = (process.env.NTFY_TOPIC || '').trim();
   if (!topic) { log('알림: NTFY_TOPIC이 아직 없어서 건너뜀'); return scheduled; }
   let bad = 0; const go = async (path, init) => { try { await send(topic, path, init); } catch (e) { bad++; log('알림 실패: ' + e.message); } await nap(250); };
   const pub = async m => { const { when, ...b } = m; await go('', { topic, ...b, ...(when > now + 15e3 ? { delay: String(Math.floor(when / 1000)) } : {}) }); };
   if (test) await pub({ title: '🎫 티켓팅 달력 연결 완료', message: '이 알림이 보이면 준비 끝이에요. 누르면 달력이 열려요.', click: HOME, when: 0 });
-  if (withDigest) await pub(digest(data, now, HOME));
+  if (withDigest) await pub(digest(data, now, HOME, fresh));
   const list = alarms(data, now, HOME, watch), keep = {};
   for (const m of list) { await pub(m); keep[m.sequence_id] = m.when; }
   // 일정이 바뀌어 필요 없어진 예약 알림은 취소

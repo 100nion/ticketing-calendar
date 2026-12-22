@@ -42,11 +42,16 @@ test('알림: 10분 전, 취켓팅, 채널 비공개', async () => {
   const { data } = run([]), h = 'https://x/', al = alarms(data, now, h);
   const o = al.find(a => a.sequence_id === 'open-202612232000'); assert.equal(o.when, Date.parse('2026-12-23T19:50:00+09:00')); assert.equal(o.click, 'https://x/?d=2026-12-23');
   assert.deepEqual(cxOf(data.E.find(e => e.s === 'ml')), { d: '2026-12-24', at: '00:00', when: '0시 직후' });
-  assert.ok(al.some(a => a.sequence_id.startsWith('cx-ml-'))); assert.equal(digest(data, now, h).when, Date.parse('2026-12-22T08:20:00+09:00'));
+  assert.ok(al.some(a => a.sequence_id.startsWith('cx-ml-'))); assert.equal(digest(data, now, h).when, Date.parse('2026-12-22T08:50:00+09:00'));
   process.env.NTFY_TOPIC = 'secret-topic'; const sent = [], log = [];
   const keep = await notify(data, { 'open-202612250000': now + 9e7 }, {}, { withDigest: true, now, log: s => log.push(s), send: async (t, p, b) => sent.push([p, b]) });
   assert.ok(sent.some(([p]) => p === 'open-202612250000')); assert.ok(sent.filter(([, b]) => b).every(([, b]) => !b.delay || /^\d{10}$/.test(b.delay)));
   assert.ok(!JSON.stringify([keep, log]).includes('secret-topic'));
+});
+test('새로 추가 표시는 8시간 유지', () => {
+  const m = { src: 'ml', id: '7', url: 'https://ticket.melon.com/csoon/detail.htm?csoonId=7', title: '도경수 팬미팅', d: '2026-12-30', t: '20:00' }, mk = (prev, n) => build({ curated, items: { 'ml:7': m }, prev, now: n });
+  const f = r => r.data.E.find(e => e.n === '도경수 팬미팅').f, base = run([]).sig, a = mk(base, now), b = mk(a.sig, now + 3600e3), c = mk(b.sig, now + 9 * 3600e3);
+  assert.deepEqual([f(a), f(b), f(c)], ['new', 'new', undefined]);
 });
 test('실제 데이터로 만들기', () => {
   const c = JSON.parse(fs.readFileSync('data/curated.json')), { data } = build({ curated: c, items: {}, now });

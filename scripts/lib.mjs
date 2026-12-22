@@ -43,6 +43,9 @@ export function normTitle(t) {
   return (m ? m[1] : cleanTitle(t)).toLowerCase().replace(/20\d\d|콘서트|팬미팅|fanmeeting|전국투어|월드투어|world tour|concert|in seoul|서울|부산|단독|뮤지컬|연극|한국 초연|내한공연/g, '').replace(/[^0-9a-z가-힣]/g, '');
 }
 const sameShow = (a, b) => { const x = normTitle(a), y = normTitle(b); if (!x || !y) return false; return x === y || (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x))); };
+// 위젯에 보내는 4글자 번호. site/index.html의 show·code4와 같아야 해요.
+export const show = n => n.replace(/\s*(마지막 티켓|선예매|일반예매|글로벌|추가 오픈).*$/, '').replace(/\s+/g, ' ').trim();
+export const code4 = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return (x % 1679616).toString(36).padStart(4, '0'); };
 export const roundOf = t => (/마지막\s*티켓|최종\s*티켓|마지막\s*오픈/.test(t) ? 'last' : /([2-9]|1\d)차\s*티켓/.test(t) ? 'nth' : '');
 
 // 상세 공지 본문에서 확인된 것만 뽑음
@@ -109,17 +112,18 @@ export function build({ curated, items, watch = {}, prev = {}, now = Date.now(),
   }
   const E = out.filter(e => e.d >= old).sort((a, b) => (a.d + (a.t || '99')).localeCompare(b.d + (b.t || '99')));
   // 새로 추가·변경 표시: 직전 업데이트와 비교
+  // (같은 회차 안에서 다시 만들어도 표시가 사라지지 않게 8시간 동안 유지)
   const first = !Object.keys(prev).length, sig = {};
-  for (const e of E) { sig[e.uid] = e.d + ' ' + e.t; e.f = first || e.d < today ? '' : !(e.uid in prev) ? 'new' : prev[e.uid] !== sig[e.uid] ? 'chg' : ''; if (!e.f) delete e.f; }
+  for (const e of E) { const w = e.d + ' ' + e.t, p = [prev[e.uid]].flat()[0] && [prev[e.uid]].flat(); sig[e.uid] = first ? [w] : !p ? [w, 'new', now] : p[0] !== w ? [w, 'chg', now] : p; const [, f, since] = sig[e.uid]; if (f && now - since < 8 * 3600e3 && e.d >= today) e.f = f; else delete e.f; }
   const used = new Set([...E, ...curated.LIVE].flatMap(e => e.l || []).concat(E.map(e => e.cast).filter(Boolean)));
   const Lout = Object.fromEntries(Object.entries(L).filter(([k]) => used.has(k)));
   const LIVE = curated.LIVE.filter(x => x.d >= today);
   const cc = E.find(e => at(e) > now && e.b?.includes('cc'));
-  const opens = E.filter(e => e.t && at(e) > now - 3600e3).slice(0, 40).map(e => ({ when: `${e.d}T${e.t}:00+09:00`, title: short(e.n), kind: KIND[e.k][0], site: SITE[e.s][0], busy: e.h ? 4 : e.g ? e.g[0] : 0 }));
+  const opens = E.filter(e => e.t && at(e) > now - 3600e3).slice(0, 60).map(e => ({ i: code4(`${e.d}|${e.t}|${e.s}|${e.n}`), h: code4(show(e.n)), fav: isFav(e.n) ? 1 : 0, when: `${e.d}T${e.t}:00+09:00`, title: short(e.n), kind: KIND[e.k][0], site: SITE[e.s][0], busy: e.h ? 4 : e.g ? e.g[0] : 0 }));
   const data = { UPDATED: nowS.replace('T', ' '), at: new Date(now).toISOString(), curtain: curated.CC[0] ? short(`${curated.CC[0].t} ${curated.CC[0].d}`) : cc ? short(cc.n) : '', opens, sources, checked: curated.checked || '', SITE, CAT, KIND, CGL, CXR, L: Lout, E, LIVE, CC: curated.CC, MUS: curated.MUS, MEM: curated.MEM };
   return { data, sig, dropped };
 }
-export const short = s => { s = s.replace(/^20\d\d\s+/, '').replace(/\s+/g, ' ').trim(); return s.length > 35 ? s.slice(0, 34).trim() + '…' : s; };
+export const short = s => { s = s.replace(/^20\d\d\s+/, '').replace(/\s*-?\s*in seoul\s*-?$/i, '').replace(/\s+/g, ' ').trim(); return s.length > 35 ? s.slice(0, 34).trim() + '…' : s; };
 
 export const isStar = e => e.h || (e.g && e.g[0] === 4);
 export function cxOf(e) {
@@ -130,7 +134,7 @@ export function cxOf(e) {
 const line = e => `${isFav(e.n) ? '♥ ' : ''}${isStar(e) ? '★ ' : ''}${e.n} · ${KIND[e.k][0]}${e.np && e.k === 'gen' ? '(선예매 없음)' : ''} · ${SITE[e.s][0]}`;
 const cut = (rows, n) => (rows.length > n ? [...rows.slice(0, n), `외 ${rows.length - n}건`] : rows);
 
-export function digest(data, now, home) {
+export function digest(data, now, home, fresh = false) {
   const s = kst(now), today = s.slice(0, 10), am = s.slice(11) < '13:00', tm = addDay(today, 1), up = data.E.filter(e => at(e) > now && e.t);
   const rowT = e => `${e.t} ${line(e)}${e.g ? ' · ' + CGL[e.g[0]] : ''}${e.vd ? `\n  ⚠ ${e.vd}` : ''}`;
   const td = up.filter(e => e.d === today), nx = up.filter(e => e.d === tm && (am || e.t <= '15:00')), out = [];
@@ -144,7 +148,7 @@ export function digest(data, now, home) {
   if (bad.length) out.push('', `자동 확인 못 함: ${bad.join(', ')}`);
   if (data.checked && data.checked.slice(0, 10) < addDay(today, -1)) out.push('', `NOL·예스24·티켓링크는 ${md(data.checked.slice(0, 10))} 확인분`);
   const day = td.length || am ? today : tm;
-  return { sequence_id: `digest-${today.replace(/-/g, '')}-${am ? 'am' : 'pm'}`, title: `🎫 ${am ? '오늘' : '오늘 저녁·내일'} 오픈 ${am ? td.length : td.length + nx.length}건`, message: out.join('\n').slice(0, 1300), click: `${home}?d=${day}`, priority: favNew.length ? 5 : 3, when: Date.parse(`${today}T${am ? '08:20' : '17:20'}:00+09:00`) };
+  return { sequence_id: `digest-${today.replace(/-/g, '')}-${am ? 'am' : 'pm'}`, title: `🎫 ${am ? '오늘' : '오늘 저녁·내일'} 오픈 ${am ? td.length : td.length + nx.length}건`, message: out.join('\n').slice(0, 1300), click: `${home}?d=${day}`, priority: favNew.length ? 5 : 3, when: fresh ? 0 : Date.parse(`${today}T${am ? '08:50' : '17:50'}:00+09:00`) };
 }
 
 // 앞으로 48시간 안의 알림 (같은 시각은 하나로 묶음)

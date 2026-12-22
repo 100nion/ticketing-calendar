@@ -1,6 +1,6 @@
 name: 달력 업데이트
 on:
-  schedule: # GitHub 시계는 UTC. 늦게 시작하는 일이 잦아 8:20·17:20보다 일찍 시작하고, 알림은 제시각에 예약해요.
+  schedule: # GitHub 시계는 UTC. 늦게 시작하는 일이 잦아 일찍 시작하고, 알림은 제시각에 예약해요.
     - cron: '52 22 * * *' # 한국 07:52
     - cron: '52 7 * * *'  # 한국 16:52
   workflow_dispatch:
@@ -26,7 +26,8 @@ jobs:
         id: run
         run: node scripts/update.mjs
         env:
-          RUN_KIND: ${{ github.event_name }}
+          # Claude 예약 작업이 '일정 확인'으로 저장하면 새 내용으로 요약을 바로 보냄
+          RUN_KIND: ${{ startsWith(github.event.head_commit.message, '일정 확인') && 'checked' || github.event_name }}
           SEND_TEST: ${{ inputs.test }}
           SEND_DIGEST: ${{ inputs.digest }}
           NTFY_TOPIC: ${{ github.ref == 'refs/heads/main' && secrets.NTFY_TOPIC || '' }}

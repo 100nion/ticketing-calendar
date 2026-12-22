@@ -3,7 +3,7 @@
 티켓링크·멜론티켓·NOL·예스24 티켓 오픈 일정 달력 → https://100nion.github.io/ticketing-calendar/
 
 - 매일 한국 시간 오전 8시·오후 5시쯤 GitHub Actions가 멜론티켓 오픈 목록을 읽고, `data/curated.json`과 합쳐 `site/data.json`을 만들어요.
-- NOL·예스24·티켓링크는 GitHub 서버의 접속을 막아 두어 자동으로 읽지 않아요. 직접 확인해서 `data/curated.json`에 넣어요.
+- NOL·예스24·티켓링크는 GitHub 서버의 접속을 막아 두어 여기서 읽지 않아요. 하루 2번 Claude 예약 작업이 확인해 `data/curated.json`에 저장하면(`node scripts/import.mjs 달력.html`) 사이트가 바로 다시 만들어져요.
 
 ## 처음 한 번 설정
 1. **Settings → Pages → Source**를 **GitHub Actions**로 바꿔요.
@@ -19,6 +19,6 @@
 | `data/state.json` | 자동으로 쓰는 기록 (달력에 넣지 않은 오픈과 이유 포함) |
 
 ## 알림
-- 요약: 오전 8:20, 오후 5:20
+- 요약: Claude 확인이 끝나면 바로 (오전 8시 반·오후 5시 반쯤). 확인이 안 끝나도 8:50·17:50에는 와요
 - 오픈 10분 전: 달력에 있는 모든 오픈 (같은 시각은 하나로 묶음)
 - 취켓팅 5분 전: ♥ 엑소, ★ 인기, `watch.json`의 `alert`
