@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>티켓팅 달력</title>
+<meta name="description" content="티켓링크·멜론·NOL·예스24 티켓 오픈 일정 달력">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d0b2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f9,#110a1a);--card:light-dark(#ffffff,#1c1229);--ink:light-dark(#1b1023,#f3eef8);--mute:light-dark(#6b6175,#a99db5);--line:light-dark(#e7e0ee,#2d2240);--band:#1d0b2e;--pink:#ff3d7f;--yel:#ffd23f;--vio:#8b5cf6;--teal:#14b8a6;--slate:#64748b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;line-height:1.15;margin:0}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;line-height:1.3}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:15px 0 18px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(21.5px,4.3vw,31.5px);font-weight:900;letter-spacing:-.5px}
+.upd{font-size:11px;color:#cbb6e2}
+.next{margin-top:18px;background:linear-gradient(135deg,#ff3d7f,#c2185b);border-radius:20px;padding:14px;display:grid;gap:10px;position:relative;overflow:hidden}
+.next::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+.nl{font-size:11px;font-weight:700;opacity:.9}
+.cd{font-family:"Gothic A1",sans-serif;font-weight:900;font-size:clamp(26px,6.5vw,40.5px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.nt{font-size:14.5px;font-weight:700;line-height:1.35}
+.nm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.next .tag{background:rgba(255,255,255,.22);color:#fff}
+.next .tag.y{background:var(--yel);color:#2a1240}
+.fav-pin{position:relative;z-index:1;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;display:block;text-decoration:none;color:#fff;line-height:1.4}
+.fav-pin small{display:block;font-size:11px;opacity:.9}
+.fav-pin b{color:var(--yel)}
+</style>
+<nav class="bt" aria-label="화면 이동">
+ <button data-v="day"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/></svg>날짜별</button>
+ <button data-v="list"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>오픈 목록</button>
+ <button data-v="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 14h2M12 14h2M16 14h2M8 18h2M12 18h2"/></svg>달력</button>
+ <button data-v="exo"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>엑소</button>
+ <button data-v="fol"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>관심</button>
+</nav>
+<header>
+  <div class="wrap">
+    <div class="top"><h1>티켓팅 달력</h1><span class="upd" id="upd"></span></div>
+    <div class="next" id="next" aria-live="polite"></div>
+  </div>
+</header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow a{flex:none;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.tabrow a:hover{color:var(--ink);background:var(--card)}
+</style>
+<nav class="tabs" aria-label="섹션 이동"><div class="wrap tabrow">
+  <a href="#today">오늘</a><a href="#exo">♥ 엑소</a><a href="#soon">곧 오픈</a><a href="#cal">달력</a><a href="#curtain">커튼콜</a><a href="#musical">뮤지컬 N차</a><a href="#membership">멤버십</a>
+</div></nav>
+
+<style>
+section.blk{padding-top:26px;padding-bottom:6px}
+.tag.fav{background:#ff2e7e;color:#fff}.tag.star{background:#1f1630;color:#ffd23f}
+@media (prefers-color-scheme:dark){.tag.star{background:#ffd23f;color:#1f1630}}
+/* today table */
+.td{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(29,11,46,.35)}
+.tr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:12px 14px;border-top:1px solid var(--line);text-decoration:none;color:inherit;position:relative}
+.tr:first-child{border-top:0}
+.tr.done{opacity:.5}.tr.done .tt span::after{content:" · 열림";font-weight:700}
+.tr.isfav{background:light-dark(#fff0f6,#2a1030)}
+.tr.iscc{background:light-dark(#fffbe6,#2a2410)}
+.tt{font-family:"Gothic A1",sans-serif;text-align:center;padding-top:2px}
+.tt b{display:block;font-size:17px;font-weight:900;line-height:1}
+.tt span{display:block;font-size:10px;font-weight:700;color:var(--mute);margin-top:4px}
+.tr h3{padding-right:16px;font-size:13.5px;font-weight:700;line-height:1.35;margin-bottom:5px}
+.kv{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--mute);margin-top:6px}
+.kv b{color:var(--ink);font-weight:700}
+.kv .lvl{display:inline-flex;gap:2px;vertical-align:-1px;border:0;padding:0}
+.kv .lvl i{width:4px;height:10px;border-radius:2px;background:var(--line)}
+.kv .lvl.l1 i:nth-child(-n+1),.kv .lvl.l2 i:nth-child(-n+2){background:#21a179}
+.kv .lvl.l3 i:nth-child(-n+3){background:#f59e0b}.kv .lvl.l4 i{background:#e0115f}
+.kv .unk{opacity:.75}
+.vd{font-size:11px;font-weight:700;color:#e0115f;margin-top:5px}
+.tr .go{position:absolute;right:12px;top:12px;font-size:12px;color:var(--mute)}
+.chips.badges{padding-top:0}
+.chip .cnt{font-size:10px;opacity:.7;margin-left:3px}
+.tag.b-cc{background:#ffd23f;color:#2a1240}.tag.b-last{background:#6d28d9;color:#fff}.tag.b-extra{background:#0d9488;color:#fff}
+.tag.b-sight{background:#475569;color:#fff}.tag.b-verify{background:#e0115f;color:#fff}.tag.b-np{background:light-dark(#fde7ef,#3a1830);color:light-dark(#a1084a,#ff9ec0)}
+.tag.b-info{background:light-dark(#eef0f4,#2a2a38);color:var(--mute)}
+/* views + bottom tab bar */
+nav.tabs{display:none}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body:not([data-v=day]) header{display:none}
+body[data-v=day] #soon,body[data-v=day] #cal,body[data-v=day] #exo,body[data-v=day] #curtain,body[data-v=day] #musical,body[data-v=day] #membership,body[data-v=day] #follow{display:none}
+body[data-v=list] #today,body[data-v=list] #cal,body[data-v=list] #exo,body[data-v=list] #follow{display:none}
+body[data-v=cal] section:not(#cal){display:none}
+body[data-v=exo] section:not(#exo){display:none}
+body[data-v=fol] section:not(#follow){display:none}
+.bt{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bt button{border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;font-size:10.5px;font-weight:700;border-radius:12px}
+.bt button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bt button[aria-current=page]{color:var(--pink)}
+.bt button[aria-current=page] svg{fill:color-mix(in srgb,var(--pink) 18%,transparent)}
+.bt .badge{position:absolute;margin:-26px 0 0 22px;background:#e0115f;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px}
+/* day switcher + timeline */
+.dsw{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dsw button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:18px;color:var(--ink)}
+.dsw .dl{flex:1;text-align:center;font-family:"Gothic A1",sans-serif}
+.dsw .dl b{display:block;font-size:17px;font-weight:900}
+.dsw .dl span{font-size:11px;color:var(--mute);font-weight:700}
+.tl{position:relative;height:64px;background:var(--card);border-radius:14px;margin-bottom:12px;box-shadow:0 1px 0 var(--line);overflow:hidden;touch-action:pan-y}
+.tl .ax{position:absolute;left:12px;right:12px;bottom:18px;height:2px;background:var(--line)}
+.tl .tick{position:absolute;bottom:4px;font-size:9px;color:var(--mute);transform:translateX(-50%);font-weight:700}
+.tl .band{position:absolute;bottom:20px;height:30px;border-radius:6px;opacity:.13}
+.tl .pin{position:absolute;bottom:22px;transform:translateX(-50%);border:0;min-width:26px;height:26px;padding:0 6px;border-radius:999px;font-size:10.5px;font-weight:900;color:#fff;background:var(--pink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tl .pin.musical{background:var(--vio)}.tl .pin.concert{background:#f59e0b}.tl .pin.venue{background:var(--slate)}.tl .pin.member{background:var(--teal)}
+.tl .pin.over{background:#e0115f;outline:2px solid #fff}
+.tl .pin.picked{outline:2px solid var(--yel)}
+.tl .now{position:absolute;top:6px;bottom:16px;width:2px;background:#e0115f}
+.tl .now::before{content:"지금";position:absolute;top:-2px;left:4px;font-size:9px;font-weight:800;color:#e0115f;white-space:nowrap}
+.ovw{background:light-dark(#fff1f2,#3a1020);border:1.5px solid #e0115f;color:light-dark(#9f1239,#ffb4c6);border-radius:14px;padding:10px 12px;font-size:12px;margin-bottom:12px}
+.ovw b{font-weight:800}
+.picks{background:linear-gradient(160deg,light-dark(#fff8db,#2a2410),light-dark(#fff0b3,#1f1a08));border:1.5px solid #f5c400;border-radius:18px;padding:12px;margin-bottom:12px}
+.picks h3{font-size:13px;font-weight:900;margin-bottom:8px;display:flex;justify-content:space-between}
+.picks h3 span{font-weight:700;color:var(--mute);font-size:11px}
+.picks .td{box-shadow:none}
+.tr .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tr .acts button,.tr .acts a{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font-size:11px;font-weight:700;padding:6px 11px;min-height:32px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.tr .acts button[aria-pressed=true].pk{background:#f5c400;border-color:#f5c400;color:#2a1240}
+.tr .acts button[aria-pressed=true].fw{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tr .acts button:disabled{opacity:.4}
+.tr.overl:not(.picked){border-left:3px solid #e0115f}
+.tr.picked{background:light-dark(#fffbe6,#262010)}
+.cx{font-size:11px;color:var(--mute);margin-top:6px;line-height:1.5}
+.cx b{color:var(--ink)}
+.cx em{font-style:normal;font-size:.9em;opacity:.8}
+.tk .fwb{position:absolute;right:8px;top:8px;border:0;background:none;font-size:18px;color:var(--mute);width:36px;height:36px}
+.tk .fwb[aria-pressed=true]{color:#f5b400}
+.tk .bd h3{padding-right:28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tl .pin.cxp{background:var(--card);color:#e0115f;border:1.5px dashed #e0115f;font-size:10px;min-width:22px;height:20px;padding:0 5px;bottom:auto;top:3px;box-shadow:none}
+.cxbox{background:var(--card);border:1.5px dashed #e0115f;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.cxbox h3{font-size:12.5px;font-weight:900;margin-bottom:6px;display:flex;justify-content:space-between}
+.cxbox h3 span{font-size:10.5px;color:var(--mute);font-weight:700}
+.cxi{display:flex;gap:10px;font-size:12px;padding:5px 0;border-top:1px solid var(--line)}
+.cxi:first-of-type{border-top:0}.cxi b{flex:0 0 38%;color:#e0115f}.cxi em{font-style:normal;color:var(--mute);font-size:10.5px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:9px 14px;border-radius:999px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+article.tk.isfav{box-shadow:0 0 0 2px #ff2e7e,0 6px 18px rgba(255,46,126,.22)}
+.exo{background:linear-gradient(160deg,light-dark(#fff0f6,#2a1030),light-dark(#ffe1ee,#1d0d24));border-radius:20px;padding:14px;border:1.5px solid #ff2e7e}
+.exo h2{color:#e0115f}
+.exo .sub{font-size:11px;font-weight:800;color:#e0115f;margin:12px 0 6px}
+.lv{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed light-dark(#f5b5cf,#5a2a44)}
+.lv:first-of-type{border-top:0}
+.lv .dd{flex:none;width:52px;text-align:center;font-weight:900;font-size:12px;color:#e0115f;font-family:"Gothic A1",sans-serif}
+.lv .dd b{display:block;font-size:16px}
+.lv .tx{flex:1;min-width:0;font-size:12px}.lv .tx strong{display:block;font-size:13px}
+.lv a{font-size:11px;font-weight:700;color:inherit}
+.exo .none{font-size:12px;color:var(--mute);padding:4px 0}
+.day .hrt{font-size:10px;line-height:1;color:#ff2e7e}
+
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hd h2{font-size:clamp(16.5px,2.9vw,21.5px);font-weight:900}
+.hd p{margin:0;color:var(--mute);font-size:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:12px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.day-h{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-family:"Gothic A1",sans-serif;font-weight:800;font-size:14.5px}
+.day-h .rel{font-size:11px;font-weight:700;background:var(--pink);color:#fff;border-radius:6px;padding:2px 8px}
+.day-h .rel.tm{background:var(--vio)}
+.slot{font-size:11px;font-weight:700;color:var(--mute);margin:10px 0 6px;display:flex;align-items:center;gap:8px}
+.slot::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{display:grid;gap:10px}
+.tk{display:grid;grid-template-columns:78px minmax(0,1fr);background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(29,11,46,.35);position:relative}
+.tk .stub{background:var(--pink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;position:relative;font-family:"Gothic A1",sans-serif;text-align:center}
+.tk.musical .stub{background:var(--vio)}.tk.concert .stub{background:#f59e0b}.tk.member .stub{background:var(--teal)}.tk.venue .stub{background:var(--slate)}
+.tk .stub::after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:3px dotted var(--card)}
+.stub .tm{font-size:16.5px;font-weight:900;line-height:1}
+.stub .dt{font-size:11px;font-weight:700;margin-top:6px;opacity:.95}
+.tk .bd{padding:12px 14px 13px}
+.tk h3{font-size:14px;font-weight:700;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}
+.k-pre{background:var(--yel);color:#2a1240}.k-gen{background:var(--pink);color:#fff}.k-nth{background:var(--vio);color:#fff}.k-mem{background:var(--teal);color:#fff}.k-oth{background:var(--line);color:var(--ink)}
+.s-tl{background:#ff5a36;color:#fff}.s-ml{background:#00b336;color:#fff}.s-nol{background:#6d4dff;color:#fff}.s-y24{background:#1d6cf2;color:#fff}.s-etc{background:#59506a;color:#fff}
+.f-new{background:#111;color:var(--yel)}.f-chg{background:#111;color:#7dd3fc}
+:root[data-theme=dark] .f-new,:root[data-theme=dark] .f-chg{background:#000}
+.info{font-size:12px;color:var(--mute);margin:2px 0 0}
+.cg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:11px}
+.cg b{white-space:nowrap}
+.bars{display:inline-flex;gap:3px}
+.bars i{width:7px;height:14px;border-radius:2px;background:var(--line)}
+.cg.l1 .bars i:nth-child(-n+1){background:#22c55e}
+.cg.l2 .bars i:nth-child(-n+2){background:#eab308}
+.cg.l3 .bars i:nth-child(-n+3){background:#f97316}
+.cg.l4 .bars i{background:#ef4444}
+.cg b{font-weight:700}.cg span{color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;font-weight:700}
+.links a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.tk.past{opacity:.55}
+.empty{padding:14px;border-radius:14px;background:var(--card);color:var(--mute)}
+.more{margin-top:12px;width:100%;min-height:46px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;font-weight:700;color:var(--mute)}
+.note{font-size:11px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="blk wrap" id="today" aria-labelledby="todayh">
+  <h2 id="todayh" class="sr">날짜별 오픈</h2>
+  <div class="dsw"><button id="dPrev" aria-label="전날">‹</button><div class="dl" id="dLabel"></div><button id="dNext" aria-label="다음 날">›</button></div>
+  <div class="tl" id="tl" aria-label="시간대별 오픈"></div>
+  <div class="dbody"><aside class="dside"><div id="cxd"></div><div id="ovw"></div></aside><div class="dmain">
+  <div id="picks"></div>
+  <div id="todayList"></div>
+  <p class="cx" style="margin-top:10px">좌우로 밀면 다른 날짜로 넘어가요. 같은 시간에 겹치는 오픈은 시간대마다 3개까지 골라 둘 수 있고, 고른 건 맨 위에 모여요. 취소표 시간은 예매처의 무통장 입금 마감 기준 추정이라 공연 공지가 우선이에요.</p>
+</div></div>
+</section>
+<section class="blk wrap" id="follow" aria-labelledby="folh">
+  <div class="hd"><h2 id="folh">관심 공연</h2><p>☆를 누른 공연만 모아요</p></div>
+  <div id="folList"></div>
+</section>
+<section class="blk wrap" id="exo" aria-labelledby="exoh"><div class="exo">
+  <div class="hd"><h2 id="exoh">♥ 엑소 일정</h2><p>수호·찬열·디오·카이·세훈 · 완전체·유닛·개인</p></div>
+  <div class="sub">티켓 오픈</div><div id="exoOpen"></div>
+  <div class="sub">공연 날짜</div><div id="exoLive"></div>
+</div></section>
+<section class="blk wrap" id="soon" aria-labelledby="soonh">
+  <div class="hd"><h2 id="soonh">곧 열리는 오픈</h2><p>뮤지컬은 보통 11~14시, 아이돌은 18~20시예요</p></div>
+  <div class="chips" id="cats" role="group" aria-label="분류"></div>
+  <div class="chips badges" id="bdg" role="group" aria-label="배지 모아보기"></div>
+  <div class="chips badges" id="sites" role="group" aria-label="예매처별 모아보기"></div>
+  <div id="soonList"></div>
+  <p class="note">예상 혼잡도는 찜·조회 수, 공연장 규모, 지난 매진 기록, 선예매 유무를 보고 매긴 추정이에요. 실제와 다를 수 있어요.</p>
+</section>
+
+<style>
+.calc{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 1px 0 var(--line)}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mh h3{font-size:16.5px;font-weight:900}
+.nav2{display:flex;gap:6px}
+.nav2 button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:15.5px}
+.nav2 button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dow{font-size:11px;color:var(--mute);text-align:center;padding:4px 0;font-weight:700}
+.dow:first-child{color:var(--pink)}
+.day{aspect-ratio:1/1.05;border-radius:12px;border:2px solid transparent;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 2px;gap:5px}
+.day.out{visibility:hidden}
+.day .n{font-size:12.5px;font-weight:700;font-family:"Gothic A1",sans-serif}
+.day.sun .n{color:var(--pink)}
+.day.has{background:light-dark(#f3edf8,#24183a)}
+.day.today{border-color:var(--yel)}
+.day.sel{background:var(--ink);color:var(--bg)}
+.day.sel .n{color:var(--bg)}
+.day.past{opacity:.45}
+.dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:44px}
+.dots i{width:7px;height:7px;border-radius:50%}
+.d-idol{background:var(--pink)}.d-musical{background:var(--vio)}.d-concert{background:#f59e0b}.d-member{background:var(--teal)}.d-venue{background:var(--slate)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%}
+#dayList{margin-top:14px}
+@media(min-width:900px){.calwrap{display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px;align-items:start}#dayList{margin-top:0}}
+</style>
+<section class="blk wrap" id="cal" aria-labelledby="calh">
+  <div class="hd"><h2 id="calh">달력</h2><p>날짜를 누르면 그날 오픈이 보여요</p></div>
+  <div class="calwrap">
+    <div class="calc">
+      <div class="mh"><h3 id="mtitle"></h3><div class="nav2"><button id="prev" aria-label="이전 달">‹</button><button id="next2" aria-label="다음 달">›</button></div></div>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span><i class="d-idol"></i>아이돌</span><span><i class="d-concert"></i>콘서트</span><span><i class="d-musical"></i>뮤지컬·연극</span><span><i class="d-venue"></i>공연장</span><span><i class="d-member"></i>멤버십</span></div>
+    </div>
+    <div id="dayList"></div>
+  </div>
+</section>
+
+<style>
+.cc{background:var(--yel);color:#2a1240;margin-top:30px;padding:26px 0}
+.cc h2{font-size:clamp(16.5px,2.9vw,21.5px);font-weight:900}
+.cc p{margin:6px 0 0;font-size:12.5px;max-width:70ch}
+.cclist{display:grid;gap:10px;margin-top:14px}
+.ccitem{background:#fff;border:3px solid #2a1240;border-radius:16px;padding:14px}
+.ccitem b{font-family:"Gothic A1",sans-serif;font-size:15px}
+.ccnone{background:#fff8d6;border:2px dashed #2a1240;border-radius:16px;padding:14px;font-size:12.5px}
+</style>
+<section class="cc" id="curtain" aria-labelledby="cch">
+  <div class="wrap">
+    <h2 id="cch">커튼콜 데이</h2>
+    <p>커튼콜 촬영이 허용되는 회차예요. 새로 공지되면 여기 맨 위에 크게 띄워요.</p>
+    <div class="cclist" id="cclist"></div>
+  </div>
+</section>
+
+<style>
+.band{background:var(--band);color:#fff;padding:19px 0 22px}
+.band h2{font-size:clamp(16.5px,2.9vw,21.5px);font-weight:900}
+.band .lead{color:#d9c9ea;margin:8px 0 16px;max-width:72ch;font-size:12.5px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.mc{background:#2a1543;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.mc h3{font-size:15px;font-weight:800}
+.st{align-self:flex-start;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px}
+.st.now{background:var(--pink)}.st.wait{background:#5b4a73}.st.done{background:#2f7d5d}
+.mc .w{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:13.5px}
+.mc .r{font-size:12px;color:#e6dbf2}
+.mc .v{font-size:11px;color:#b9a6cf}
+.mc a{color:var(--yel);font-weight:700;font-size:12px;margin-top:4px}
+</style>
+<section class="band" id="musical" aria-labelledby="mush">
+  <div class="wrap">
+    <h2 id="mush">뮤지컬 N차 오픈 현황</h2>
+    <p class="lead">예매처별 좌석 배분 비율은 아래 작품 모두 공개되지 않아 판매처만 적었어요. 회차별 캐스팅 스케줄은 오픈 당일 예매 상세페이지에 올라오고, NOL 페이지에는 '캐스팅 일정 조회' 버튼이 있어요.</p>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<style>
+.memg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mm{background:var(--card);border-radius:16px;padding:16px;border-top:5px solid var(--teal);box-shadow:0 1px 0 var(--line)}
+.mm h3{font-size:14.5px;font-weight:800}
+.mm .d{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:14.5px;color:var(--teal);margin:6px 0 4px}
+.mm p{margin:0;font-size:12px;color:var(--mute)}
+footer{padding:28px 0 44px;font-size:11px;color:var(--mute)}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+<section class="blk wrap" id="membership" aria-labelledby="memh">
+  <div class="hd"><h2 id="memh">팬클럽 기수 모집 · 시즌권</h2><p>상시 모집은 뺐어요</p></div>
+  <div class="memg" id="memg"></div>
+</section>
+
+
+<div class="toast" id="toast" role="status"></div>
+<style>
+/* ===== phone (기본, ~599px) ===== */
+.list>.slot,.list>.day-h,.list>.empty{grid-column:1/-1}
+.dside:empty{display:none}
+.bt button span.lb{display:block}
+/* ===== tablet (600~1023px) ===== */
+@media (min-width:600px){
+ body{font-size:15px}
+ .wrap{padding:0 24px;max-width:960px}
+ header{padding:20px 0 24px}
+ .next{padding:18px 20px;gap:12px}
+ .nt{font-size:16px}.nm,.fav-pin{font-size:13px}
+ section.blk{padding-top:32px}
+ .hd h2{font-size:21px}.hd p{font-size:13px}
+ .tag{font-size:12px;padding:4px 9px}
+ .chip{font-size:13px;padding:9px 16px}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .tk{grid-template-columns:86px minmax(0,1fr)}
+ .tk h3{font-size:15px}.tk .bd{padding:14px 16px 15px}.info{font-size:13px}
+ .stub .tm{font-size:18px}.stub .dt{font-size:12px}
+ .cg{font-size:12px}.links{font-size:13px}
+ .tr{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 18px}
+ .tr h3{font-size:15px}.tt b{font-size:19px}.tt span{font-size:11px}
+ .kv{font-size:12px;gap:5px 14px}.cx,.vd{font-size:12px}
+ .tr .acts button,.tr .acts a{font-size:12px;min-height:36px;padding:7px 13px}
+ .dsw .dl b{font-size:19px}.dsw button{width:44px;height:44px}
+ .tl{height:72px}.tl .tick{font-size:10px}.tl .pin{height:28px;min-width:28px;font-size:11px}
+ .ovw,.cxbox{font-size:13px}.cxi{font-size:13px}
+ .picks h3{font-size:14px}
+ .lv .tx{font-size:13px}.lv .tx strong{font-size:14px}
+ .bt{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 32px));bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 30px -12px rgba(29,11,46,.45)}
+ .bt button{font-size:11.5px}
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+/* ===== PC (1024px~) ===== */
+@media (min-width:1024px){
+ body{font-size:15px;padding-bottom:40px}
+ .wrap{max-width:1180px;padding:0 32px}
+ /* 탭 바를 위쪽 고정 막대로 */
+ .bt{position:sticky;top:0;bottom:auto;left:auto;right:auto;transform:none;width:auto;max-width:none;display:flex;justify-content:center;gap:6px;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:8px 32px;box-shadow:none}
+ .bt button{flex-direction:row;gap:8px;min-height:44px;padding:0 18px;font-size:14px;border-radius:999px}
+ .bt button svg{width:20px;height:20px}
+ .bt button[aria-current=page]{background:color-mix(in srgb,var(--pink) 12%,transparent)}
+ .bt .badge{position:static;margin:0}
+ .toast{bottom:28px}
+ header{padding:26px 0 30px}
+ header h1{font-size:32px}
+ .next{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:22px 26px}
+ .next .fav-pin{grid-column:1/-1}
+ .cd{font-size:44px}.nt{font-size:17px}.nl{font-size:12.5px}.fav-pin{font-size:14px}.fav-pin small{font-size:12px}.upd{font-size:12px}
+ section.blk{padding-top:36px}
+ .hd h2{font-size:23px}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .tk h3{font-size:15.5px}
+ /* 날짜별: 왼쪽 목록 + 오른쪽 취켓팅·겹침 패널 */
+ .dbody{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+ .dside{order:2;position:sticky;top:76px}
+ .dmain{order:1}
+ .dside:empty{display:none}
+ .dbody:has(.dside:empty){grid-template-columns:minmax(0,1fr)}
+ .tl{height:78px}
+ .tr{grid-template-columns:76px minmax(0,1fr);padding:16px 22px}
+ .tr h3{font-size:16px}.tt b{font-size:20px}
+ .kv{font-size:12.5px}.cx,.vd{font-size:12.5px}
+ .exo{padding:22px}
+ html{scroll-padding-top:80px}
+}
+@media (min-width:1440px){
+ .wrap{max-width:1320px}
+ .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+<footer class="wrap">
+  <p>일정은 기획사나 예매처 사정으로 바뀔 수 있어요. 예매 전에 공식 공지를 한 번 더 확인하세요. 시간은 모두 한국 시간이에요.</p>
+  <p>'새로 추가'와 '변경'은 직전 업데이트와 비교한 표시예요. 시간이 비어 있는 항목은 날짜만 확인된 경우예요.</p>
+  <p id="srcs"></p>
+  <p>인스타그램은 로그인 없이는 게시물을 볼 수 없어서 예매처 공지, 기사, 제작사 X 게시물로 확인했어요.</p>
+</footer>
+
+<script>
+(async()=>{
+let D;
+try{const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;D=await r.json()}
+catch(_){document.getElementById('next').innerHTML='<div class="nt">일정을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div>';return}
+const {UPDATED,SITE,CAT,KIND,CGL,CXR,L,E,LIVE,CC,MUS,MEM}=D;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOW=['일','월','화','수','목','금','토'];
+const kst=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p};
+const TODAY=kst();
+const at=e=>new Date(`${e.d}T${e.t||'23:59'}:00+09:00`).getTime();
+const dw=d=>DOW[new Date(d+'T12:00:00+09:00').getUTCDay()];
+const md=d=>{const[,m,dd]=d.split('-');return `${+m}/${+dd}`};
+const addDay=(d,n)=>{const x=new Date(d+'T12:00:00+09:00');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const MONTHS=(()=>{const out=[],end=[...E,...LIVE].reduce((m,e)=>e.d>m?e.d:m,addDay(TODAY,62)).slice(0,7);let c=TODAY.slice(0,7);while(c<=end&&out.length<6){out.push(c.split('-'));c=addDay(c+'-28',5).slice(0,7)}return out})();
+let mi=MONTHS.findIndex(([y,m])=>TODAY.startsWith(`${y}-${m}`));if(mi<0)mi=0;
+let sel=null,cat='all',showAll=false;
+const FAVRE=/(?<![A-Za-z])EXO(?![A-Za-z])|엑소(?!시스트|더스)|(?<![가-힣])수호|SUHO|(?<![가-힣])찬열|CHANYEOL|(?<![가-힣])디오(?!라)|D\.O\.|도경수|(?<![가-힣])카이(?![가-힣])|\bKAI\b|(?<![가-힣])세훈|SEHUN|세찬/i;
+const fav=e=>FAVRE.test(e.n);
+const star=e=>e.h||(e.g&&e.g[0]===4);
+const BADGE={fav:'♥ 엑소',star:'★ 인기',cc:'커튼콜',last:'마지막 오픈',extra:'추가 오픈',sight:'시야제한석',verify:'인증 마감',np:'선예매 없음'};
+const badges=e=>{const b=new Set(e.b||[]);if(fav(e))b.add('fav');if(star(e))b.add('star');if(e.k==='last')b.add('last');if(e.np)b.add('np');return ['fav','star','cc','verify','last','extra','sight','np'].filter(k=>b.has(k))};
+let bdg='',site='';
+const ok=e=>(cat==='all'||(cat==='fav'?fav(e):cat==='star'?star(e):e.c===cat))&&(!bdg||badges(e).includes(bdg))&&(!site||e.s===site);
+const href=e=>{const k=(badges(e).includes('cc')&&e.cast)?e.cast:e.l[0];return L[k]&&/^https?:/.test(L[k][1])?L[k][1]:''};
+const kindLabel=e=>e.k==='gen'&&e.np?'일반예매 · 선예매 없음':KIND[e.k][0];
+const btags=e=>badges(e).filter(k=>(k!=='np'||e.k!=='gen')&&k!=='last').map(k=>`<span class="tag ${k==='fav'?'fav':k==='star'?'star':'b-'+k}">${BADGE[k]}</span>`).join('');
+const lk=k=>{const x=L[k];return x&&/^https?:/.test(x[1])?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:''};
+
+function card(e){
+ const s=SITE[e.s],k=KIND[e.k],g=e.g;
+ const flag=e.f==='new'?'<span class="tag f-new">새로 추가</span>':e.f==='chg'?'<span class="tag f-chg">변경</span>':'';
+ const cg=g&&e.d>=TODAY?`<div class="cg l${g[0]}"><span class="bars"><i></i><i></i><i></i><i></i></span><b>예상 혼잡도 ${CGL[g[0]]}</b>${g[1]?`<span>· ${esc(g[1])}</span>`:''}</div>`:'';
+ const fw=!!follows[show(e)];
+ return `<article class="tk ${e.c} ${fav(e)?'isfav':''} ${e.d<TODAY?'past':''}"><button class="fwb" data-fol="${esc(show(e))}" aria-pressed="${fw}" aria-label="${fw?'관심 해제':'관심 공연에 추가'}">${fw?'★':'☆'}</button><div class="stub"><span class="tm">${esc(e.t||'—')}</span><span class="dt">${md(e.d)} ${dw(e.d)}</span></div><div class="bd"><h3>${esc(e.n)}</h3><div class="meta">${btags(e)}<span class="tag ${k[1]}">${esc(kindLabel(e))}</span><span class="tag ${s[1]}">${s[0]}</span>${flag}</div>${e.x?`<p class="info">${esc(e.x)}</p>`:''}${e.vd?`<div class="vd">⚠ ${esc(e.vd)}</div>`:''}${(e.pay||e.idv)?`<div class="kv">${e.pay?`<span>무통장 <b>${e.pay==='y'?'가능':'불가'}</b></span>`:''}${e.idv?`<span>본인확인 <b>${esc(e.idv)}</b></span>`:''}</div>`:''}${e.d>=TODAY&&e.t?cxLine(e):''}${cg}${badges(e).includes('cc')&&e.cast&&L[e.cast]?`<div class="links"><a href="${esc(L[e.cast][1])}" target="_blank" rel="noopener">캐스팅보드 →</a></div>`:''}<div class="links">${e.l.map(lk).join('')}</div></div></article>`;
+}
+function slot(t){if(!t)return '시간 미정';const h=+t.slice(0,2);return h<11?'오전 오픈':h<=14?'점심 오픈 · 뮤지컬 시간대':h<18?'오후 오픈':'저녁 오픈 · 아이돌 시간대'}
+
+function next(){
+ const now=Date.now();
+ const up=E.filter(e=>e.t&&at(e)>now).sort((a,b)=>at(a)-at(b));
+ if(!up.length){$('next').innerHTML='<div class="nl">다음 오픈</div><div class="nt">예정된 오픈이 없어요</div>';return}
+ const e=up[0],same=up.filter(x=>at(x)===at(e)),ms=at(e)-now;
+ const h=Math.floor(ms/3.6e6),m=Math.floor(ms%3.6e6/6e4),s=Math.floor(ms%6e4/1e3),p=n=>String(n).padStart(2,'0');
+ const cd=h>=48?`${Math.floor(h/24)}일 ${h%24}시간`:`${p(h)}:${p(m)}:${p(s)}`;
+ const fo=up.find(fav),fl=LIVE.find(x=>x.d>=TODAY);
+ const pin=fo?`<a class="fav-pin" href="#exo"><small>♥ 엑소 티켓 오픈 · <b>${md(fo.d)}(${dw(fo.d)}) ${esc(fo.t)}</b></small>${esc(fo.n)}</a>`:fl?`<a class="fav-pin" href="#exo"><small>♥ 다음 엑소 공연 · <b>${md(fl.d)}(${dw(fl.d)}) ${esc(fl.t)}</b></small>${esc(fl.n)}</a>`:'';
+ $('next').innerHTML=pin+`<div class="nl">다음 오픈까지</div><div class="cd">${cd}</div><div class="nt">${same.map(x=>esc(x.n)).join('<br>')}</div><div class="nm"><span class="tag y">${KIND[e.k][0]}</span><span class="tag">${SITE[e.s][0]}</span><span>${md(e.d)}(${dw(e.d)}) ${esc(e.t)}</span>${e.g?`<span class="tag">혼잡도 ${CGL[e.g[0]]}</span>`:''}</div>`;
+}
+function chips(){
+ $('cats').innerHTML=[['all','전체'],...Object.entries(CAT)].map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${v}</button>`).join('');
+ const fut=E.filter(e=>e.d>=TODAY);
+ $('sites').innerHTML='<span class="chip" style="border:0;background:none;padding-left:0;min-height:0;align-self:center;font-weight:700">예매처별</span>'+Object.entries(SITE).filter(([k])=>fut.some(e=>e.s===k)).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===site}">${v[0]}<span class="cnt">${fut.filter(e=>e.s===k).length}</span></button>`).join('');
+ $('bdg').innerHTML='<span class="chip" style="border:0;background:none;padding-left:0;min-height:0;align-self:center;font-weight:700">배지 모아보기</span>'+Object.entries(BADGE).map(([k,v])=>{const n=fut.filter(e=>badges(e).includes(k)).length;return `<button class="chip" data-b="${k}" aria-pressed="${k===bdg}">${v}<span class="cnt">${n}</span></button>`}).join('');
+}
+/* ---- saved per phone (picks, follows) ---- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+let picks=store.get('tc.picks',{}),follows=store.get('tc.follow',{});
+const eid=e=>`${e.d}|${e.t}|${e.s}|${e.n}`;
+const show=e=>e.n.replace(/\s*(마지막 티켓|선예매|일반예매|글로벌|추가 오픈).*$/,'').replace(/\s+/g,' ').trim();
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+/* ---- cancellation-ticket hint by site ---- */
+const longD=d=>`${md(d)}(${dw(d)})`;
+const cxOf=e=>{if(e.pay==='n'||e.k==='mem'||e.k==='pkg'||!e.t)return null;const r=CXR[e.s]||CXR.etc;if(r.drop==null)return null;return{d:addDay(e.d,e.dl!=null?e.dl+1:r.drop),at:r.at,when:r.when,src:r.src,dead:e.dl!=null?e.dl:r.off}};
+function cxLine(e){
+ if(e.pay==='n')return '<div class="cx">취소표 · <b>무통장 불가</b>라 미입금 취소표는 거의 없어요</div>';
+ const c=cxOf(e);if(!c)return '';
+ return `<div class="cx">🎯 취켓팅 · <b>${longD(c.d)} ${c.when}</b>${c.dead!=null?` · 무통장 마감 ${longD(addDay(e.d,c.dead))} 23:59`:''} <em>(${esc(c.src)} · 공연 공지가 우선)</em></div>`;
+}
+/* ---- day view ---- */
+const qd=new URLSearchParams(location.search).get('d');
+let vd=/^20\d\d-\d\d-\d\d$/.test(qd||'')&&!isNaN(new Date(qd))?qd:TODAY;
+const sameT=(e,list)=>list.filter(x=>x.t&&x.t===e.t);
+function row(e,evs){
+ const u=href(e),done=e.t&&at(e)<Date.now(),g=e.g?e.g[0]:0,bs=badges(e),id=eid(e),pk=!!picks[id],fw=!!follows[show(e)];
+ const grp=e.t?sameT(e,evs):[e],over=grp.length>1,full=!pk&&grp.filter(x=>picks[eid(x)]).length>=3;
+ return `<div class="tr ${bs.includes('fav')?'isfav':''} ${bs.includes('cc')?'iscc':''} ${done?'done':''} ${over?'overl':''} ${pk?'picked':''}" id="r-${encodeURIComponent(id)}"><div class="tt"><b>${esc(e.t||'미정')}</b><span>${esc(SITE[e.s][0])}</span></div><div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><h3>${esc(e.n)}</h3></a>`:`<h3>${esc(e.n)}</h3>`}<div class="meta">${btags(e)}<span class="tag ${KIND[e.k][1]}">${esc(kindLabel(e))}</span>${fw?'<span class="tag b-info">☆ 관심</span>':''}</div><div class="kv"><span>예매처 <b>${esc(SITE[e.s][0])}</b></span><span class="${e.pay?'':'unk'}">무통장 <b>${e.pay==='y'?'가능':e.pay==='n'?'불가':'미공지'}</b></span><span>난이도 <span class="lvl l${g}"><i></i><i></i><i></i><i></i></span> <b>${g?CGL[g]:'—'}</b></span><span class="${e.idv?'':'unk'}">본인확인 <b>${esc(e.idv||'미공지')}</b></span></div>${e.vd?`<div class="vd">⚠ ${esc(e.vd)}</div>`:''}${cxLine(e)}<div class="acts">${e.t?`<button class="pk" data-pick="${esc(id)}" aria-pressed="${pk}" ${full?'disabled':''}>${pk?'✓ 고름':'고르기'}</button>`:''}<button class="fw" data-fol="${esc(show(e))}" aria-pressed="${fw}">${fw?'★ 관심':'☆ 관심'}</button>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${bs.includes('cc')&&e.cast?'캐스팅보드':'예매처'} ↗</a>`:''}</div></div></div>`;
+}
+function today(){
+ const evs=E.filter(e=>e.d===vd).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
+ const rel=vd===TODAY?'오늘':vd===addDay(TODAY,1)?'내일':vd===addDay(TODAY,-1)?'어제':'';
+ $('dLabel').innerHTML=`<b>${md(vd)} ${dw(vd)}요일${rel?' · '+rel:''}</b><span>오픈 ${evs.length}건 · 열리는 시간 순서</span>`;
+ // timeline 08~24
+ const H0=8,H1=24,pos=t=>{const[h,m]=t.split(':').map(Number);return Math.min(1,Math.max(0,(h+m/60-H0)/(H1-H0)))};
+ const pct=v=>`calc(12px + (100% - 24px) * ${v.toFixed(4)})`;
+ let tl=`<div class="band" style="left:${pct(pos('11:00'))};width:calc((100% - 24px) * ${(3/16).toFixed(4)});background:var(--vio)"></div><div class="band" style="left:${pct(pos('18:00'))};width:calc((100% - 24px) * ${(2/16).toFixed(4)});background:var(--pink)"></div><div class="ax"></div>`;
+ for(let h=H0;h<=H1;h+=2)tl+=`<span class="tick" style="left:${pct((h-H0)/(H1-H0))}">${h}</span>`;
+ const byT={};evs.filter(e=>e.t).forEach(e=>(byT[e.t]=byT[e.t]||[]).push(e));
+ Object.entries(byT).forEach(([t,g])=>{const pkd=g.some(x=>picks[eid(x)]);tl+=`<button class="pin ${g.length>1?'over':g[0].c} ${pkd?'picked':''}" style="left:${pct(pos(t))}" data-jump="${esc(eid(g[0]))}" aria-label="${t} 오픈 ${g.length}개">${g.length>1?g.length:t.slice(0,2)}</button>`});
+ if(vd===TODAY){const n=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());tl+=`<div class="now" style="left:${pct(pos(n))}"></div>`}
+ $('tl').innerHTML=tl;
+ // 취켓팅 slots on this day (for my shows)
+ const mine=e=>picks[eid(e)]||follows[show(e)]||fav(e)||star(e);
+ const cxs=E.filter(e=>mine(e)).map(e=>({e,c:cxOf(e)})).filter(x=>x.c&&x.c.d===vd).sort((a,b)=>a.c.at.localeCompare(b.c.at));
+ const cg={};cxs.forEach(({c})=>{const k=c.at<'08:00'?'08:00':c.at;cg[k]=(cg[k]||0)+1});
+ Object.entries(cg).forEach(([k,n])=>{$('tl').insertAdjacentHTML('beforeend',`<button class="pin cxp" style="left:${pct(pos(k))}" data-jump="cx" aria-label="취켓팅 ${n}건">🎯${n>1?n:''}</button>`)});
+ $('cxd').innerHTML=cxs.length?`<div class="cxbox" id="r-cx"><h3>🎯 오늘의 취켓팅 시간 <span>고른·관심·♥·★ 공연</span></h3>${cxs.map(({e,c})=>`<div class="cxi"><b>${esc(c.when)}</b><span>${esc(SITE[e.s][0])} · ${esc(e.n)} <em>(${md(e.d)} 오픈분)</em></span></div>`).join('')}</div>`:'';
+ // overlap warning
+ const ov=Object.entries(byT).filter(([,g])=>g.length>1);
+ $('ovw').innerHTML=ov.length?`<div class="ovw">⚠ <b>겹치는 시간이 있어요</b> · ${ov.map(([t,g])=>`${t}에 ${g.length}개`).join(', ')}. 갈 것을 시간대마다 3개까지 골라 두면 맨 위에 모여요.</div>`:'';
+ // picks first
+ const pk=evs.filter(e=>picks[eid(e)]),rest=evs.filter(e=>!picks[eid(e)]);
+ $('picks').innerHTML=pk.length?`<div class="picks"><h3>내가 고른 오픈 <span>${pk.length}개</span></h3><div class="td">${pk.map(e=>row(e,evs)).join('')}</div></div>`:'';
+ $('todayList').innerHTML=evs.length?(rest.length?'<div class="td">'+rest.map(e=>row(e,evs)).join('')+'</div>':''):'<div class="empty">이 날은 확인된 오픈이 없어요.</div>';
+}
+function follow(){
+ const keys=Object.keys(follows),fut=E.filter(e=>e.d>=addDay(TODAY,-1)&&follows[show(e)]).sort((a,b)=>at(a)-at(b));
+ $('folList').innerHTML=!keys.length?'<div class="empty">아직 관심 공연이 없어요. 오픈 카드의 ☆를 누르면 여기 모이고, 그 공연에 새 오픈이나 변경이 생기면 맨 위에 표시돼요.</div>':
+  (fut.filter(e=>e.f).length?`<div class="ovw" style="border-color:#f5c400;background:light-dark(#fffbe6,#262010);color:inherit">★ <b>관심 공연 새 소식 ${fut.filter(e=>e.f).length}건</b> · 새로 추가되거나 바뀐 오픈이에요</div>`:'')+
+  (fut.length?`<div class="list">${fut.map(card).join('')}</div>`:'<div class="empty">관심 공연에 예정된 오픈이 없어요.</div>')+
+  `<div class="chips" style="margin-top:14px;flex-wrap:wrap">${keys.map(k=>`<button class="chip" data-unf="${esc(k)}" aria-label="${esc(k)} 관심 해제">${esc(k)} ✕</button>`).join('')}</div>`;
+ const n=E.filter(e=>e.f&&follows[show(e)]).length,btn=document.querySelector('.bt [data-v=fol]');
+ btn.querySelector('.badge')?.remove();if(n)btn.insertAdjacentHTML('beforeend',`<span class="badge">${n}</span>`);
+}
+
+function soon(){
+ const lim=showAll?'9999-12-31':addDay(TODAY,7);
+ const evs=E.filter(e=>e.d>=TODAY&&e.d<=lim&&ok(e)).sort((a,b)=>(a.d+(a.t||'99')).localeCompare(b.d+(b.t||'99')));
+ if(!evs.length){$('soonList').innerHTML='<div class="empty">이 분류에는 확인된 오픈이 없어요.</div>';return}
+ let h='',lastD='',lastS='';
+ for(const e of evs){
+  if(e.d!==lastD){const rel=e.d===TODAY?'<span class="rel">오늘</span>':e.d===addDay(TODAY,1)?'<span class="rel tm">내일</span>':'';h+=`${lastD?'</div>':''}<div class="day-h">${md(e.d)} ${dw(e.d)}요일 ${rel}</div><div class="list">`;lastD=e.d;lastS=''}
+  const sl=slot(e.t);if(sl!==lastS){h+=`<div class="slot">${sl}</div>`;lastS=sl}
+  h+=card(e);
+ }
+ h+='</div>';
+ const rest=E.filter(e=>e.d>lim&&ok(e)).length;
+ if(!showAll&&rest)h+=`<button class="more" id="more">이후 일정 ${rest}개 더 보기</button>`;
+ $('soonList').innerHTML=h;
+}
+function grid(){
+ const [y,m]=MONTHS[mi];$('mtitle').textContent=`${y}년 ${+m}월`;
+ $('prev').disabled=mi===0;$('next2').disabled=mi===MONTHS.length-1;
+ const first=new Date(`${y}-${m}-01T12:00:00+09:00`).getUTCDay(),days=new Date(+y,+m,0).getDate();
+ let h=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<div class="day out"></div>';
+ for(let d=1;d<=days;d++){
+  const ds=`${y}-${m}-${String(d).padStart(2,'0')}`,evs=E.filter(e=>e.d===ds&&ok(e));
+  const cls=['day',(first+d-1)%7===0?'sun':'',evs.length?'has':'',ds===TODAY?'today':'',ds===sel?'sel':'',ds<TODAY?'past':''].join(' ');
+  h+=`<button class="${cls}" data-d="${ds}" aria-label="${+m}월 ${d}일, 오픈 ${evs.length}개"><span class="n">${d}</span>${(E.some(e=>e.d===ds&&fav(e))||LIVE.some(x=>x.d===ds))?'<span class="hrt" aria-label="엑소 일정">♥</span>':''}<span class="dots">${evs.slice(0,6).map(e=>`<i class="d-${e.c}"></i>`).join('')}</span></button>`;
+ }
+ $('grid').innerHTML=h;
+}
+function dayList(){
+ const d=sel||TODAY,evs=E.filter(e=>e.d===d&&ok(e)).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
+ $('dayList').innerHTML=`<div class="day-h">${md(d)} ${dw(d)}요일${d===TODAY?' <span class="rel">오늘</span>':''}</div>`+(LIVE.filter(x=>x.d===d).map(x=>`<div class="lv"><div class="dd">공연<b>${esc(x.t)}</b></div><div class="tx"><strong>♥ ${esc(x.n)}</strong>${esc(x.v)}</div></div>`).join(''))+(evs.length?`<div class="list">${evs.map(card).join('')}</div>`:'<div class="empty">이 날은 확인된 오픈이 없어요.</div>');
+}
+function rest(){
+ $('cclist').innerHTML=CC.length?CC.map(c=>`<div class="ccitem"><b>${esc(c.t)}</b><br>${esc(c.d)}<br><a href="${esc(c.l[1])}" target="_blank" rel="noopener">${esc(c.l[0])}</a></div>`).join(''):'<div class="ccnone"><b>앞으로 열릴 커튼콜 데이는 아직 확인된 게 없어요.</b><br>가장 최근은 〈로미오와 줄리엣〉 12/11~16 커튼콜데이(한전아트센터)로 이미 끝났어요. 커튼콜 데이는 제작사 인스타그램·X에 먼저 올라오는 경우가 많아요.</div>';
+ $('mgrid').innerHTML=MUS.map(m=>`<div class="mc"><span class="st ${m.s}">${m.s==='now'?'곧 오픈':m.s==='wait'?'발표 대기':'오픈 완료'}</span><h3>${esc(m.t)}</h3><div class="w">${esc(m.w)}</div><div class="r">열리는 회차 · ${esc(m.r)}</div><div class="v">예매처 · ${esc(m.v)} · 좌석 배분 비공개</div><a href="${esc(m.l[1])}" target="_blank" rel="noopener">${esc(m.l[0])} →</a></div>`).join('');
+ $('memg').innerHTML=MEM.map(m=>`<div class="mm"><h3>${esc(m.t)}</h3><div class="d">${esc(m.d)}</div><p>${esc(m.p)}</p></div>`).join('');
+ $('upd').textContent=`${UPDATED} 업데이트`;
+}
+function exo(){
+ const now=Date.now(),op=E.filter(e=>fav(e)&&at(e)>now).sort((a,b)=>at(a)-at(b));
+ const dleft=d=>{const n=Math.round((new Date(d+'T12:00:00+09:00')-new Date(TODAY+'T12:00:00+09:00'))/864e5);return n===0?'오늘':'D-'+n};
+ $('exoOpen').innerHTML=op.length?`<div class="list">${op.map(card).join('')}</div>`:'<div class="none">지금 예정된 엑소 티켓 오픈은 없어요. 공지가 뜨면 여기 맨 위에 하트로 표시돼요.</div>';
+ const lv=LIVE.filter(x=>x.d>=TODAY);
+ $('exoLive').innerHTML=lv.length?lv.map(x=>`<div class="lv"><div class="dd">${dleft(x.d)}<b>${md(x.d)}</b>${dw(x.d)} ${esc(x.t)}</div><div class="tx"><strong>${esc(x.n)}</strong>${esc(x.v)}</div>${x.l.map(lk).join('')}</div>`).join(''):'<div class="none">예정된 공연이 없어요.</div>';
+}
+function render(){today();follow();exo();chips();soon();grid();dayList();}
+function setView(v){document.body.dataset.v=v;document.querySelectorAll('.bt button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));try{sessionStorage.setItem('tc.v',v)}catch(_){}scrollTo(0,0)}
+document.querySelector('.bt').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setView(b.dataset.v)});
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-pick]');
+ if(p){const id=p.dataset.pick;if(picks[id])delete picks[id];else{const ev=E.find(x=>eid(x)===id),n=E.filter(x=>x.d===ev.d&&x.t===ev.t&&picks[eid(x)]).length;if(n>=3){toast('같은 시간대는 3개까지 고를 수 있어요');return}picks[id]=1;toast('맨 위 "내가 고른 오픈"에 넣었어요')}store.set('tc.picks',picks);today();return}
+ const f=e.target.closest('[data-fol]');
+ if(f){e.preventDefault();const k=f.dataset.fol;if(follows[k]){delete follows[k];toast('관심 공연에서 뺐어요')}else{follows[k]=1;toast('관심 공연에 넣었어요')}store.set('tc.follow',follows);render();return}
+ const u=e.target.closest('[data-unf]');
+ if(u){delete follows[u.dataset.unf];store.set('tc.follow',follows);render();return}
+ const j=e.target.closest('[data-jump]');
+ if(j){document.getElementById('r-'+encodeURIComponent(j.dataset.jump))?.scrollIntoView({block:'center',behavior:'smooth'})}
+});
+const goDay=n=>{vd=addDay(vd,n);today()};
+$('dPrev').addEventListener('click',()=>goDay(-1));$('dNext').addEventListener('click',()=>goDay(1));
+(()=>{let x0=null,y0=0;const el=$('today');
+ el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+ el.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dy)<45)goDay(dx<0?1:-1)},{passive:true});
+})();
+let v0='day';if(!qd)try{v0=sessionStorage.getItem('tc.v')||'day'}catch(_){}
+if(qd)history.replaceState(null,'',location.pathname);
+setView(v0);
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;render()});
+$('sites').addEventListener('click',e=>{const b=e.target.closest('.chip[data-s]');if(!b)return;site=site===b.dataset.s?'':b.dataset.s;showAll=!!(site||bdg);render()});
+$('bdg').addEventListener('click',e=>{const b=e.target.closest('.chip[data-b]');if(!b)return;bdg=bdg===b.dataset.b?'':b.dataset.b;showAll=!!(bdg||site);render()});
+$('soonList').addEventListener('click',e=>{if(e.target.id==='more'){showAll=true;soon()}});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.day[data-d]');if(!b)return;sel=b.dataset.d;grid();dayList();if(innerWidth<900)$('dayList').scrollIntoView({block:'start',behavior:'smooth'})});
+$('prev').addEventListener('click',()=>{if(mi>0){mi--;grid()}});
+$('next2').addEventListener('click',()=>{if(mi<MONTHS.length-1){mi++;grid()}});
+rest();render();next();setInterval(next,1000);
+const bad=Object.entries(D.sources||{}).filter(([,v])=>!v.ok).map(([k])=>SITE[k][0]);
+if(bad.length)$('srcs').textContent=`이번 업데이트에서 자동으로 확인하지 못한 예매처: ${bad.join(', ')}. 새 오픈이 빠져 있을 수 있어요.`;
+// 켜 둔 채 날짜가 바뀌거나 새 데이터가 올라오면 다시 불러오기
+let seen=Date.now();
+document.addEventListener('visibilitychange',async()=>{
+ if(document.hidden){seen=Date.now();return}
+ if(kst()!==TODAY)return location.reload();
+ if(Date.now()-seen<6e5)return;
+ try{const n=await(await fetch('data.json',{cache:'no-cache'})).json();if(n.at!==D.at)location.reload()}catch(_){}
+});
+})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

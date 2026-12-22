@@ -1,0 +1,17 @@
+{
+  "id": "/ticketing-calendar/",
+  "name": "티켓팅 달력",
+  "short_name": "티켓팅",
+  "description": "티켓링크·멜론·NOL·예스24 티켓 오픈 일정",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d0b2e",
+  "theme_color": "#1d0b2e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
