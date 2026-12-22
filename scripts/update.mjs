@@ -6,7 +6,8 @@ const lines = []; const log = s => { console.log(s); lines.push(s); };
 const curated = read('data/curated.json'), watch = read('data/watch.json', {}), state = read('data/state.json', { items: {}, sig: {}, scheduled: {} });
 const skip = process.argv.includes('--no-collect'), kind = process.env.RUN_KIND, fresh = kind === 'checked', slot = kind === 'schedule' || fresh;
 let { items } = state, sources = state.sources || {};
-if (!skip) { const { collect } = await import('./collect.mjs'); ({ items, sources } = await collect(state, watch, log)); }
+// 예매처 접속은 예약 실행(하루 2번)에서만. 파일을 고쳐서 다시 만들 때는 접속하지 않음
+if (!skip && kind === 'schedule') { const { collect } = await import('./collect.mjs'); ({ items, sources } = await collect(state, watch, log)); }
 
 const { data, sig, dropped } = build({ curated, items, watch, prev: state.sig, sources });
 fs.writeFileSync('site/data.json', JSON.stringify(data));

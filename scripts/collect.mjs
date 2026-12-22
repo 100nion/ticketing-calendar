@@ -50,7 +50,7 @@ export async function collect(state, watch, log = console.log) {
     if (before[src]?.blocked > addDay(today, -3)) { sources[src] = before[src]; log(`${src}: 접속이 막혀 쉬는 중`); continue; }
     const page = await ctx.newPage(); page.setDefaultTimeout(30000); page.on('dialog', d => d.dismiss().catch(() => {}));
     let status = ''; page.on('response', r => { if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) status = r.status(); });
-    const blocked = async () => status === 403 || status === 429 || BLOCK.test(await page.evaluate(() => document.body.innerText).catch(() => ''));
+    const blocked = async () => [403, 423, 429].includes(status) || BLOCK.test(await page.evaluate(() => document.body.innerText).catch(() => ''));
     try {
       let rows = null, err;
       for (let n = 0; n < 2 && !rows?.length; n++) { try { rows = await list(page, today); } catch (e) { err = e; if (await blocked()) break; await nap(3000); } }

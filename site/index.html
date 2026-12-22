@@ -656,9 +656,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.day[data-d]');
 $('prev').addEventListener('click',()=>{if(mi>0){mi--;grid()}});
 $('next2').addEventListener('click',()=>{if(mi<MONTHS.length-1){mi++;grid()}});
 rest();render();next();setInterval(next,1000);
-const bad=Object.entries(D.sources||{}).filter(([,v])=>!v.ok).map(([k])=>SITE[k][0]);
-if(bad.length)$('srcs').textContent=`이번 업데이트에서 자동으로 확인하지 못한 예매처: ${bad.join(', ')}. 새 오픈이 빠져 있을 수 있어요.`;
-else if(D.checked)$('srcs').textContent=`멜론티켓은 하루 2번 자동으로, NOL·예스24·티켓링크는 Claude가 확인해 넣어요(마지막 확인 ${D.checked}).`;
+if(D.checked){const old=D.checked.slice(0,10)<addDay(TODAY,-1);$('srcs').textContent=`${old?'⚠ 예매처 확인이 멈춰 있어요. 새 오픈이 빠져 있을 수 있어요. ':'예매처 일정은 하루 2번 확인해 넣어요. '}마지막 확인 ${D.checked}`}
 // 켜 둔 채 날짜가 바뀌거나 새 데이터가 올라오면 다시 불러오기
 let seen=Date.now();
 document.addEventListener('visibilitychange',async()=>{

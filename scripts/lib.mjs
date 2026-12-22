@@ -145,8 +145,7 @@ export function digest(data, now, home, fresh = false) {
   const nf = data.E.filter(e => e.f && !isFav(e.n) && at(e) > now);
   out.push('', nf.length ? '새로 추가·변경' : '변동 없음', ...cut(nf.map(e => `${md(e.d)} ${e.t} ${e.n}${e.f === 'chg' ? ' (시간 변경)' : ''}`), 6));
   const bad = Object.entries(data.sources).filter(([, v]) => !v.ok).map(([k]) => SITE[k][0]);
-  if (bad.length) out.push('', `자동 확인 못 함: ${bad.join(', ')}`);
-  if (data.checked && data.checked.slice(0, 10) < addDay(today, -1)) out.push('', `NOL·예스24·티켓링크는 ${md(data.checked.slice(0, 10))} 확인분`);
+  if (data.checked && data.checked.slice(0, 10) < addDay(today, -1)) out.push('', `⚠ 예매처 확인이 ${md(data.checked.slice(0, 10))} 이후 멈춰 있어요${bad.length ? ` (자동 수집도 막힘: ${bad.join(', ')})` : ''}`);
   const day = td.length || am ? today : tm;
   return { sequence_id: `digest-${today.replace(/-/g, '')}-${am ? 'am' : 'pm'}`, title: `🎫 ${am ? '오늘' : '오늘 저녁·내일'} 오픈 ${am ? td.length : td.length + nx.length}건`, message: out.join('\n').slice(0, 1300), click: `${home}?d=${day}`, priority: favNew.length ? 5 : 3, when: fresh ? 0 : Date.parse(`${today}T${am ? '08:50' : '17:50'}:00+09:00`) };
 }
