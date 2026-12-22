@@ -1,0 +1,608 @@
+{
+ "updated": "2026-12-22 13:29",
+ "sources": {
+  "nol": {
+   "ok": false
+  },
+  "ml": {
+   "ok": true,
+   "n": 19
+  },
+  "y24": {
+   "ok": false
+  },
+  "tl": {
+   "ok": false
+  }
+ },
+ "log": [
+  "nol: 실패 — page.waitForSelector: Timeout 25000ms exceeded. [응답 403] 올 겨울에도 놀자. 계산적으로. | 글로벌 여가 플랫폼 | 야놀자 공식 사이트 /  일시적으로 서비스를 이용하실 수 없습니다. 잠시 후에 다시 이용해 주세요. 서비스 이용에 불편을 드려 대단히 죄송합니다. IP 52.160.165.219 RayID a6dc6025dcc69d09 이전 페이지로 돌아가기 ",
+  "ml: 목록 19건, 상세 16건",
+  "y24: 실패 — 목록이 비어 있음 [응답 200] 서비스 접속 차단 / 비정상적인 접근으로 일시적으로 서비스 접속이 제한 되었습니다. 현재 접속하신 단말에서는 접속이 불가능합니다. Restricted access to service. your access has been restricted due to policy violations. Code: 72 Se",
+  "tl: 실패 — page.goto: Timeout 30000ms exceeded. [응답 200] 티켓링크 / ",
+  "달력: 40건 (새로 0, 변경 0), 뺀 것 15건",
+  "알림: NTFY_TOPIC이 아직 없어서 건너뜀"
+ ],
+ "scheduled": {},
+ "sig": {
+  "c:ml|gen|2026-12-08|20:00|변우석앙코르": "2026-12-08 20:00",
+  "c:nol|nth|2026-12-09|11:00|모차르트": "2026-12-09 11:00",
+  "c:nol|open|2026-12-10|14:00|이상한변호사우영우": "2026-12-10 14:00",
+  "c:tl|open|2026-12-10|20:00|김재원연말": "2026-12-10 20:00",
+  "c:ml|pre|2026-12-17|20:00|artbeat1st팬": "2026-12-17 20:00",
+  "c:y24|open|2026-12-18|20:00|이채연1stlevitate": "2026-12-18 20:00",
+  "c:nol|pre|2026-12-19|20:00|정한x조슈아dreaming": "2026-12-19 20:00",
+  "c:y24|open|2026-12-21|18:00|newnewchapterep1prologue": "2026-12-21 18:00",
+  "c:nol|fco|2026-12-21|19:00|alphadriveone1주년allyzbasecamp": "2026-12-21 19:00",
+  "c:tl|pre|2026-12-21|19:00|킥플립첫투어kickoffthewall": "2026-12-21 19:00",
+  "c:tl|pre|2026-12-21|20:00|태용tytrack파장": "2026-12-21 20:00",
+  "c:nol|pre|2026-12-21|20:00|정한x조슈아dreaming": "2026-12-21 20:00",
+  "c:tl|mem|2026-12-21||용인fc시즌권1차판매": "2026-12-21 ",
+  "c:y24|last|2026-12-22|12:00|마하고니": "2026-12-22 12:00",
+  "c:nol|gen|2026-12-22|14:00|미아파밀리아": "2026-12-22 14:00",
+  "c:tl|gen|2026-12-22|19:00|킥플립첫투어kickoffthewall": "2026-12-22 19:00",
+  "c:tl|pre|2026-12-22|20:00|태용tytrack": "2026-12-22 20:00",
+  "c:nol|gen|2026-12-22|20:00|이영지20앵콜": "2026-12-22 20:00",
+  "c:y24|gen|2026-12-22|20:00|김용빈동행in": "2026-12-22 20:00",
+  "c:etc|pre|2026-12-22||겨울왕국": "2026-12-22 ",
+  "a:ml:13510|gen|0": "2026-12-23 12:00",
+  "c:nol|last|2026-12-23|14:00|겨울왕국": "2026-12-23 14:00",
+  "c:nol|open|2026-12-23|16:00|예술의전당말러부활라흐마니노프": "2026-12-23 16:00",
+  "c:tl|gen|2026-12-23|20:00|태용tytrack": "2026-12-23 20:00",
+  "c:nol|gen|2026-12-23|20:00|정한x조슈아dreaming": "2026-12-23 20:00",
+  "c:ml|gen|2026-12-23|20:00|안효섭inorbit": "2026-12-23 20:00",
+  "a:ml:13518|gen|0": "2026-12-23 20:00",
+  "c:ml|gen|2026-12-24|09:00|artbeat1st팬": "2026-12-24 09:00",
+  "c:nol|last|2026-12-24|11:00|미세스다웃파이어": "2026-12-24 11:00",
+  "c:nol|last|2026-12-24|14:00|오페라의유령": "2026-12-24 14:00",
+  "a:ml:13532|gen|0": "2026-12-29 11:00",
+  "a:ml:13505|pre|0": "2026-12-29 20:00",
+  "c:nol|open|2026-12-30|14:00|해밀턴": "2026-12-30 14:00",
+  "c:nol|open|2026-12-30|15:00|예술의전당위대한베토벤": "2026-12-30 15:00",
+  "a:ml:13505|gen|0": "2026-12-30 20:00",
+  "c:nol|open|2027-01-06|15:00|브라더스까라마조프": "2027-01-06 15:00",
+  "c:tl|mem|2027-01-11||용인fc시즌권2차판매": "2027-01-11 ",
+  "c:etc|pkg|2027-01-14|14:00|lg아트센터compas27시즌패키지": "2027-01-14 14:00",
+  "c:etc|open|2027-01-19|14:00|lg아트센터compas27개별티켓": "2027-01-19 14:00",
+  "c:nol|open|2027-01-27|10:00|세종시즌세종문화회관": "2027-01-27 10:00"
+ },
+ "items": {
+  "ml:11100": {
+   "src": "ml",
+   "id": "11100",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=11100",
+   "title": "이지호 정규 1집 〈Jazz Community〉 쇼케이스 티켓 오픈 안내",
+   "sole": true,
+   "views": 4402,
+   "d": "2052-10-21",
+   "t": "19:00",
+   "venue": "",
+   "miss": 0
+  },
+  "ml:12495": {
+   "src": "ml",
+   "id": "12495",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=12495",
+   "title": "Sustainable Wave Festival 서스테이너블 웨이브 페스티벌 티켓 오픈 안내",
+   "sole": false,
+   "views": 4196,
+   "d": "2062-07-03",
+   "t": "10:00",
+   "venue": "",
+   "miss": 0
+  },
+  "ml:12915": {
+   "src": "ml",
+   "id": "12915",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=12915",
+   "title": "변하은 앨범 발매 기념 단독 공연 ‘초원의 집’ 티켓 오픈 안내",
+   "sole": true,
+   "views": 1854,
+   "d": "2029-09-28",
+   "t": "20:00",
+   "venue": "",
+   "miss": 0
+  },
+  "ml:13412": {
+   "src": "ml",
+   "id": "13412",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13412",
+   "title": "페인터즈 2월 티켓 오픈 안내",
+   "sole": false,
+   "views": 3957,
+   "d": "2026-12-27",
+   "t": "14:00",
+   "venue": "광화문 전용관(경향아트힐)",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-27",
+     "t": "14:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2025년 4월 1일 ~ OPEN RUN",
+    "venue": "광화문 전용관(경향아트힐)"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13413": {
+   "src": "ml",
+   "id": "13413",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13413",
+   "title": "FIRSTCLASS : BOARDING 티켓 오픈 안내",
+   "sole": true,
+   "views": 5275,
+   "d": "2026-12-23",
+   "t": "19:00",
+   "venue": "연남스페이스",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-23",
+     "t": "19:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027.01.23 토요일",
+    "venue": "연남스페이스"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13503": {
+   "src": "ml",
+   "id": "13503",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13503",
+   "title": "히미츠 단독 콘서트 ‘HAPPY NEW DISCO’ : 롤링 32주년 기념공연 티켓 오픈 안내",
+   "sole": true,
+   "views": 2567,
+   "d": "2026-12-22",
+   "t": "20:00",
+   "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-22",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 01월 23일 (토) 오후 5시",
+    "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13504": {
+   "src": "ml",
+   "id": "13504",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13504",
+   "title": "2027 〈피노키오〉 동행 콘서트 (부제: “우리 함께 부를까요?”) 티켓 오픈 안내",
+   "sole": true,
+   "views": 3259,
+   "d": "2026-12-22",
+   "t": "09:00",
+   "venue": "서초문화예술회관 아트홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-22",
+     "t": "09:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 2월 12일(금)",
+    "venue": "서초문화예술회관 아트홀"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13505": {
+   "src": "ml",
+   "id": "13505",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13505",
+   "title": "2027 ZEROBASEONE WORLD TOUR [INTO THE V] IN SEOUL 티켓 오픈 안내",
+   "sole": false,
+   "views": 7083,
+   "venue": "고려대학교 화정체육관",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "pre",
+     "d": "2026-12-29",
+     "t": "20:00"
+    },
+    {
+     "k": "open",
+     "d": "2026-12-30",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": true,
+    "pay": "n",
+    "limit": "회당 1인 1매",
+    "show": "2027년 02월 05일(금) 7:30PM(KST), 2027년 02월 06일(토) 5:00PM(KST)",
+    "venue": "고려대학교 화정체육관"
+   },
+   "detailAt": "2026-12-22T13:28",
+   "d": "2026-12-30",
+   "t": "20:00"
+  },
+  "ml:13510": {
+   "src": "ml",
+   "id": "13510",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13510",
+   "title": "제19회 서울재즈페스티벌 2027 블라인드 티켓 오픈 안내",
+   "sole": true,
+   "views": 8485,
+   "d": "2026-12-23",
+   "t": "12:00",
+   "venue": "올림픽공원(88잔디마당, KSPO DOME, 티켓링크 라이브 아레나, 88호수수변무대)",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-23",
+     "t": "12:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "pay": "n",
+    "venue": "올림픽공원(88잔디마당, KSPO DOME, 티켓링크 라이브 아레나, 88호수수변무대)"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13511": {
+   "src": "ml",
+   "id": "13511",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13511",
+   "title": "Bite Us! : 롤링32주년 기념공연 티켓 오픈 안내",
+   "sole": true,
+   "views": 1752,
+   "d": "2026-12-23",
+   "t": "20:00",
+   "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-23",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 01월 24일 (일) 오후 5시",
+    "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13518": {
+   "src": "ml",
+   "id": "13518",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13518",
+   "title": "먼데이프로젝트 IN 라이브클럽 [장키키 단독 콘서트] 티켓 오픈 안내",
+   "sole": true,
+   "views": 2834,
+   "d": "2026-12-23",
+   "t": "20:00",
+   "venue": "공상온도",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-23",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 14일 목요일 저녁 8시",
+    "venue": "공상온도"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13522": {
+   "src": "ml",
+   "id": "13522",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13522",
+   "title": "3D LIVE ALIEN STAGE Museum in 2372 WORLD TOUR -SEOUL- 티켓 오픈 안내",
+   "sole": true,
+   "views": 3325,
+   "d": "2026-12-24",
+   "t": "20:00",
+   "venue": "이화여자대학교 대강당",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-24",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 30일 (토) - 1월 31일 (일)",
+    "venue": "이화여자대학교 대강당"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13523": {
+   "src": "ml",
+   "id": "13523",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13523",
+   "title": "다다다 단독 공연 ‘Freddie Extended ver. 살아있음을 느끼는 순간’ 티켓 오픈 안내",
+   "sole": true,
+   "views": 2782,
+   "d": "2026-12-22",
+   "t": "20:00",
+   "venue": "KT&G 상상마당 춘천 아트센터 사운드홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-22",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 16일(토) 오후 6시, 2027년 1월 17일(일) 오후 4시",
+    "venue": "KT&G 상상마당 춘천 아트센터 사운드홀"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13525": {
+   "src": "ml",
+   "id": "13525",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13525",
+   "title": "마술사 유호진 프로젝트 “HUNDRED FINGERS” 티켓 오픈 안내",
+   "sole": false,
+   "views": 2637,
+   "d": "2026-12-22",
+   "t": "14:00",
+   "venue": "고양아람누리 아람극장",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-22",
+     "t": "14:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027. 1. 30.(토) 15:00, 19:00 / 31.(일) 15:00 (총 3회)",
+    "venue": "고양아람누리 아람극장"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13526": {
+   "src": "ml",
+   "id": "13526",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13526",
+   "title": "숲세권 라이브 : 오아 단독 공연 〈달맞이꽃〉 티켓 오픈 안내",
+   "sole": true,
+   "views": 1961,
+   "d": "2026-12-24",
+   "t": "20:00",
+   "venue": "숲세권 라이브 카인드스퀘어점 (종로구 사직로 8 지하 1층)",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-24",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "venue": "숲세권 라이브 카인드스퀘어점 (종로구 사직로 8 지하 1층)"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13527": {
+   "src": "ml",
+   "id": "13527",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13527",
+   "title": "현대카드 Curated 111 새해맞이 쿵쿵쿵 티켓 오픈 안내",
+   "sole": true,
+   "views": 2501,
+   "d": "2026-12-23",
+   "t": "20:00",
+   "venue": "현대카드 UNDERSTAGE, 언더스테이지",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-23",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "limit": "1인 4매",
+    "show": "2027년 1월 16일 토요일 2PM",
+    "venue": "현대카드 UNDERSTAGE, 언더스테이지"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13529": {
+   "src": "ml",
+   "id": "13529",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13529",
+   "title": "UNBUTTON 2027 : 87DANCE 티켓 오픈 안내",
+   "sole": true,
+   "views": 1134,
+   "d": "2026-12-22",
+   "t": "20:00",
+   "venue": "KT&G 상상마당 홍대 라이브홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-22",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 16일(토) 오후 6시",
+    "venue": "KT&G 상상마당 홍대 라이브홀"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13532": {
+   "src": "ml",
+   "id": "13532",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13532",
+   "title": "뮤지컬 〈두 도시 이야기〉 5차 티켓 오픈 안내",
+   "sole": false,
+   "views": 79,
+   "d": "2026-12-29",
+   "t": "11:00",
+   "venue": "광림아트센터 BBCH홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-29",
+     "t": "11:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "limit": "1인 4매",
+    "show": "2026년 11월 11일(수) ~ 2027년 2월 8일(월)",
+    "venue": "광림아트센터 BBCH홀"
+   },
+   "detailAt": "2026-12-22T13:28"
+  },
+  "ml:13533": {
+   "src": "ml",
+   "id": "13533",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13533",
+   "title": "데카당 단독 콘서트 ‘M/M/R/S’ : 롤링 32주년 기념공연 티켓 오픈 안내",
+   "sole": true,
+   "views": 54,
+   "d": "2026-12-29",
+   "t": "20:00",
+   "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-29",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 01월 30일 (토) 오후 5시",
+    "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)"
+   },
+   "detailAt": "2026-12-22T13:28"
+  }
+ },
+ "dropped": [
+  [
+   "ml:13504",
+   "2027 〈피노키오〉 동행 콘서트 (부제: “우리 함께 부를까요?”)",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13525",
+   "마술사 유호진 프로젝트 “HUNDRED FINGERS”",
+   "지방 공연"
+  ],
+  [
+   "ml:13529",
+   "UNBUTTON 2027 : 87DANCE",
+   "클럽·소극장"
+  ],
+  [
+   "ml:13503",
+   "히미츠 단독 콘서트 ‘HAPPY NEW DISCO’ : 롤링 32주년 기념공연",
+   "클럽·소극장"
+  ],
+  [
+   "ml:13523",
+   "다다다 단독 공연 ‘Freddie Extended ver. 살아있음을 느끼는 순간’",
+   "지방 공연"
+  ],
+  [
+   "ml:13413",
+   "FIRSTCLASS : BOARDING",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13527",
+   "현대카드 Curated 111 새해맞이 쿵쿵쿵",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13511",
+   "Bite Us! : 롤링32주년 기념공연",
+   "클럽·소극장"
+  ],
+  [
+   "ml:13526",
+   "숲세권 라이브 : 오아 단독 공연 〈달맞이꽃〉",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13522",
+   "3D LIVE ALIEN STAGE Museum in 2372 WORLD TOUR -SEOUL",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13412",
+   "페인터즈 2월",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13533",
+   "데카당 단독 콘서트 ‘M/M/R/S’ : 롤링 32주년 기념공연",
+   "클럽·소극장"
+  ],
+  [
+   "ml:12915",
+   "변하은 앨범 발매 기념 단독 공연 ‘초원의 집’",
+   "날짜가 너무 멂"
+  ],
+  [
+   "ml:11100",
+   "이지호 정규 1집 〈Jazz Community〉 쇼케이스",
+   "날짜가 너무 멂"
+  ],
+  [
+   "ml:12495",
+   "Sustainable Wave Festival 서스테이너블 웨이브 페스티벌",
+   "날짜가 너무 멂"
+  ]
+ ]
+}
