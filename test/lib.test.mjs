@@ -58,3 +58,15 @@ test('실제 데이터로 만들기', () => {
   assert.ok(data.E.length > 25); for (const e of data.E) for (const k of e.l) assert.ok(data.L[k], k);
   assert.ok(data.opens.length > 5);
 });
+test('Claude 확인분: 바뀐 것만 반영하고 페이지로 내보내기', async () => {
+  const { execFileSync } = await import('node:child_process'), os = await import('node:os'), path = await import('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tc-')), root = process.cwd(); fs.cpSync('data', dir + '/data', { recursive: true });
+  const run = (s, ...a) => execFileSync('node', [`${root}/scripts/${s}`, ...a], { cwd: dir, encoding: 'utf8' });
+  const day = new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10);
+  fs.writeFileSync(dir + '/c.json', JSON.stringify({ links: { zz: ['NOL 예매', 'https://nol.yanolja.com/ticket/products/1'] }, add: [{ d: day, t: '20:00', c: 'idol', k: 'pre', s: 'nol', n: '카이 </script> 팬미팅', l: ['zz'] }] }));
+  run('apply.mjs', 'c.json'); fs.writeFileSync(dir + '/p.html', '<script>{\n/*DATA-START*/\nold\n/*DATA-END*/\nrun()}</script>');
+  run('export.mjs', 'p.html', 'o.html'); const o = fs.readFileSync(dir + '/o.html', 'utf8');
+  assert.ok(o.includes('카이') && !o.includes('카이 </script>') && o.endsWith('/*DATA-END*/\nrun()}</script>'));
+  run('import.mjs', 'o.html'); assert.ok(JSON.parse(fs.readFileSync(dir + '/data/curated.json')).E.some(e => e.d === day && /카이/.test(e.n)));
+  fs.writeFileSync(dir + '/c.json', JSON.stringify({ add: [{ d: '내일', t: '20:00', n: 'x' }] })); assert.throws(() => run('apply.mjs', 'c.json'));
+});
