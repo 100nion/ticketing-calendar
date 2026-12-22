@@ -36,20 +36,20 @@ async function melonDetail(page, it, today) {
 }
 
 async function yes24(page, today) {
-  await page.goto('https://ticket.yes24.com/New/Notice/NoticeMain.aspx', { waitUntil: 'domcontentloaded' });
-  const out = [];
-  for (let p = 1; p <= 4; p++) {
+  const out = []; let first = '';
+  for (let p = 1; p <= 5; p++) {
+    await page.goto('about:blank');
+    await page.goto(`https://ticket.yes24.com/New/Notice/NoticeMain.aspx${p > 1 ? '#page=' + p : ''}`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelectorAll('tr a[href*="#id="]').length > 0, null, { timeout: 20000 });
+    await nap(1200);
     const rows = await page.$$eval('tr', els => els.filter(x => x.querySelector('a[href*="#id="]')).map(x => ({ href: x.querySelector('a[href*="#id="]').getAttribute('href'), title: x.querySelector('a[href*="#id="]').innerText, cells: [...x.children].map(c => c.innerText.trim()) })));
     for (const r of rows) {
       const id = r.href.match(/#id=(\d+)/)?.[1]; if (!id) continue;
       if (!/티켓오픈/.test(r.cells[0] || '')) continue;
       out.push({ src: 'y24', id, url: `https://ticket.yes24.com/New/Notice/NoticeMain.aspx#id=${id}`, title: r.title.replace(/\s+/g, ' ').trim(), sole: /단독판매/.test(r.title), views: num(r.cells[3] || ''), ...(parseWhen(r.cells[2] || '', today) || {}) });
     }
-    const nextP = page.locator(`a[href="#page=${p + 1}"]`).first();
-    if (!(await nextP.count())) break;
-    const before = rows[0]?.href; await nextP.click();
-    await page.waitForFunction(h => document.querySelector('tr a[href*="#id="]')?.getAttribute('href') !== h, before, { timeout: 15000 }).catch(() => {});
+    if (rows.length < 20 || rows.at(-1).href === first) break;
+    first = rows.at(-1).href;
     await nap(800);
   }
   return out;
@@ -111,6 +111,7 @@ export async function collect(state, watch, log = console.log) {
   const ctx = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul', viewport: { width: 1280, height: 1600 } });
   for (const [src, [list, detail]] of Object.entries(SRC)) {
     const page = await ctx.newPage(); page.setDefaultTimeout(30000); page.on('dialog', d => d.dismiss().catch(() => {}));
+    let status = ''; page.on('response', r => { if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) status = r.status(); });
     try {
       let rows = null, err;
       for (let n = 0; n < 2 && !rows?.length; n++) { try { rows = await list(page, today); } catch (e) { err = e; await nap(3000); } }
@@ -140,7 +141,11 @@ export async function collect(state, watch, log = console.log) {
       // 목록에서 두 번 연속 사라진 앞으로의 일정은 지움
       for (const [k, i] of Object.entries(items)) if (i.src === src && !seen.has(k) && (!i.d || i.d > today)) { i.miss = (i.miss || 0) + 1; if (i.miss >= 2) delete items[k]; }
       sources[src] = { ok: true, n: seen.size }; log(`${src}: 목록 ${seen.size}건, 상세 ${read}건${failed ? `, 상세 실패 ${failed}건` : ''}`);
-    } catch (e) { sources[src] = { ok: false }; log(`${src}: 실패 — ${String(e.message).split('\n')[0]}`); }
+    } catch (e) {
+      sources[src] = { ok: false };
+      const seen = await page.evaluate(() => document.title + ' / ' + document.body.innerText.replace(/\s+/g, ' ').slice(0, 160)).catch(() => '');
+      log(`${src}: 실패 — ${String(e.message).split('\n')[0]} [응답 ${status || '없음'}] ${seen}`);
+    }
     await page.close().catch(() => {});
   }
   await browser.close();

@@ -55,7 +55,7 @@ export function readBody(body) {
   if (/본인\s?확인[^\n]{0,60}(부스|진행|입장)|신분증[^\n]{0,60}(일치|지참)[^\n]{0,40}입장/.test(b)) o.idv = '현장 본인확인(신분증)';
   else if (/예매\s?전[^\n]{0,30}본인\s?인증/.test(b)) o.idv = '예매 전 본인인증';
   const lim = b.match(/(?:회차당|회당|ID당|아이디당)?\s*1인\s?(\d)매/); if (lim) o.limit = lim[0].trim();
-  const show = b.match(/공\s?연\s?(?:일시|기간|일자)\s*[:：]?\s*\n?\s*([^\n]{6,60})/); if (show) o.show = show[1].trim();
+  const show = b.match(/공\s?연\s?(?:일시|기간|일자)\s*[:：]?\s*\n?\s*([^\n]{6,60})/); if (show && /\d/.test(show[1])) o.show = show[1].trim().replace(/[,\s]+$/, '');
   const v = b.match(/(?:공\s?연\s?)?장\s?소\s*[:：]\s*\n?\s*([^\n]{2,50})/); if (v) o.venue = v[1].trim();
   return o;
 }
@@ -100,10 +100,10 @@ export function build({ curated, items, watch = {}, prev = {}, now = Date.now(),
     // 2) 같은 공지인데 시간이 바뀐 것
     const moved = out.find(e => e.uid[0] === 'c' && !claimed.has(e.uid) && e.s === a.s && ids(e).includes(p.sid) && klass(e.k) === klass(a.k) && at(e) > now && at(a) > now);
     if (moved) { claimed.add(moved.uid); moved.d = a.d; moved.t = a.t; continue; }
-    if (!p.ok) { if (a.d >= today) dropped.push([p.sid, a.n, p.why]); continue; }
     // 3) 여러 예매처에서 같이 여는 것은 한 장으로
     const twin = out.find(e => e.d === a.d && e.t === a.t && e.s !== a.s && klass(e.k) === klass(a.k) && sameShow(e.n, a.n));
     L[a.l[0]] = p.link;
+    if (!twin && !p.ok) { delete L[a.l[0]]; if (a.d >= today) dropped.push([p.sid, a.n, p.why]); continue; }
     if (twin) { if (!twin.l.includes(a.l[0])) { twin.l.push(a.l[0]); const s = SITE[a.s][0] + '도 판매'; if (!twin.x.includes(s)) twin.x += (twin.x ? ' · ' : '') + s; if (a.g && (!twin.g || a.g[0] > twin.g[0])) twin.g = a.g; } continue; }
     out.push({ ...a, uid: 'a:' + [p.sid, klass(a.k), a.k === 'pre' ? p.ev.filter(z => z.k === 'pre').indexOf(a) : 0].join('|') });
   }
