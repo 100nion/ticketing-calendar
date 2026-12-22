@@ -1,1 +1,24 @@
-# ticketing-calendar
+# 티켓팅 달력
+
+티켓링크·멜론티켓·NOL·예스24 티켓 오픈 일정 달력 → https://100nion.github.io/ticketing-calendar/
+
+- 매일 한국 시간 오전 8시·오후 5시쯤 GitHub Actions가 멜론티켓 오픈 목록을 읽고, `data/curated.json`과 합쳐 `site/data.json`을 만들어요.
+- NOL·예스24·티켓링크는 GitHub 서버의 접속을 막아 두어 자동으로 읽지 않아요. 직접 확인해서 `data/curated.json`에 넣어요.
+
+## 처음 한 번 설정
+1. **Settings → Pages → Source**를 **GitHub Actions**로 바꿔요.
+2. **Settings → Secrets and variables → Actions → New repository secret**: 이름 `NTFY_TOPIC`, 값은 ntfy 앱에서 구독한 채널 이름. 채널 이름을 아는 사람은 누구나 알림을 볼 수 있으니 저장소 파일에는 적지 마세요.
+3. **Actions → 달력 업데이트 → Run workflow**를 누르면 테스트 알림이 와요.
+
+## 고칠 때 보는 파일
+| 파일 | 내용 |
+|---|---|
+| `data/curated.json` | 직접 확인한 일정(E), 엑소 공연(LIVE), 커튼콜(CC), 뮤지컬 N차(MUS), 멤버십(MEM) |
+| `data/watch.json` | 꼭 넣을 단어, 뺄 단어, 취켓팅 알림을 받을 공연 |
+| `scripts/rules.mjs` | 포함 기준, 난이도, 예매처별 취켓팅 시간 |
+| `data/state.json` | 자동으로 쓰는 기록 (달력에 넣지 않은 오픈과 이유 포함) |
+
+## 알림
+- 요약: 오전 8:20, 오후 5:20
+- 오픈 10분 전: 달력에 있는 모든 오픈 (같은 시각은 하나로 묶음)
+- 취켓팅 5분 전: ♥ 엑소, ★ 인기, `watch.json`의 `alert`
