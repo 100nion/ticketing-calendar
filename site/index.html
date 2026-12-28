@@ -162,6 +162,8 @@ body[data-v=fol] section:not(#follow){display:none}
 .tk .bd h3{padding-right:64px}
 .tr .acts .hdx{color:var(--mute)}.hdx .lbl{display:none}@media(min-width:600px){.hdx .lbl{display:inline}}
 .wsend{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-bottom:12px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:12.5px;font-weight:700}
+.wsend{text-decoration:none;color:inherit}.sendrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sendrow .wsend{padding:6px 8px;text-align:center;line-height:1.35}
+#wdlg{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(420px,calc(100vw - 32px));font-size:14px}#wdlg::backdrop{background:#0008}#wdlg h3{font-size:17px;font-weight:900;margin:0 0 10px}#wdlg p{margin:0 0 10px;line-height:1.55}#wdlg .wsend{margin:0 0 8px}#wdlg .main{background:var(--ink);color:var(--bg);border-color:var(--ink)}#wdlg small{color:var(--mute);font-size:12px;line-height:1.5;display:block}
 .wsend.chg{border-color:var(--pink)}.wsend.chg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
 .trh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700}
 .trh button,.tri button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:36px;font-size:12px;font-weight:700}
@@ -232,7 +234,7 @@ article.tk.isfav{box-shadow:0 0 0 2px #ff2e7e,0 6px 18px rgba(255,46,126,.22)}
   <div class="tl" id="tl" aria-label="시간대별 오픈"></div>
   <div class="dbody"><aside class="dside"><div id="cxd"></div><div id="ovw"></div></aside><div class="dmain">
   <div id="picks"></div>
-  <button class="wsend" data-wsend></button>
+  <div class="sendrow"><button class="wsend" data-wsend></button><a class="wsend" data-gym target="_blank" rel="noopener"></a></div>
   <div id="todayList"></div>
   <p class="cx" style="margin-top:10px">좌우로 밀면 다른 날짜로 넘어가요. 같은 시간에 겹치는 오픈은 시간대마다 3개까지 골라 둘 수 있고, 고른 건 맨 위에 모여요. 취소표 시간은 예매처의 무통장 입금 마감 기준 추정이라 공연 공지가 우선이에요.</p>
 </div></div>
@@ -352,6 +354,10 @@ footer p{margin:0 0 6px;max-width:80ch}
 </section>
 
 
+<dialog id="wdlg" aria-labelledby="wdh"><h3 id="wdh">위젯에 보내기</h3>
+<p><b>방법 1.</b> 공유하기를 누르고, 뜨는 목록에서 <b>티켓팅 달력</b> 위젯(Claude 아이콘)을 골라요.</p><button class="wsend main" data-wgo="share">공유하기</button>
+<p style="margin-top:14px"><b>방법 2.</b> 목록에 위젯이 없으면 코드를 복사하고, 홈 화면 위젯의 <b>클립보드 모양 버튼</b>을 눌러 붙여넣어요.</p><button class="wsend" data-wgo="copy">코드 복사</button>
+<small>위젯에 클립보드 모양 버튼이 없으면 예전 위젯이에요. Claude 앱에서 티켓팅 달력 위젯을 업데이트해 주세요.</small><button class="wsend" data-wgo="close" style="margin-top:12px">닫기</button></dialog>
 <div class="toast" id="toast" role="status"></div>
 <style>
 /* ===== phone (기본, ~599px) ===== */
@@ -556,15 +562,17 @@ function widgetCode(){
  const h=all.slice(0,Math.max(0,Math.floor((470-p.length*4)/4))),body=`${p.join('')}-${h.join('')}`;
  return{code:`TC1-${body}-${code4(body)}`,p:p.length,h:h.length,cut:all.length-h.length};
 }
-function wsend(){const c=widgetCode(),chg=store.get('tc.sent','TC1---'+code4('-'))!==c.code;document.querySelectorAll('[data-wsend]').forEach(b=>{b.textContent=`위젯에 보내기 · 고른 오픈 ${c.p} · 숨긴 공연 ${c.h}`;b.classList.toggle('chg',chg)})}
-async function sendWidget(){
- const c=widgetCode();
- try{
-  if(navigator.share)await navigator.share({text:c.code});
-  else{await navigator.clipboard.writeText(c.code);toast('코드를 복사했어요 · 위젯의 붙여넣기 버튼에 넣어 주세요')}
- }catch(e){if(e.name!=='AbortError')toast('보내지 못했어요. 다시 눌러 주세요');return}
- store.set('tc.sent',c.code);wsend();if(c.cut)toast(`숨긴 공연이 많아 최근 ${c.h}개만 보냈어요`);
+function wsend(){const c=widgetCode(),chg=store.get('tc.sent','TC1---'+code4('-'))!==c.code;document.querySelectorAll('[data-wsend]').forEach(b=>{b.textContent=`위젯에 보내기 · 고른 오픈 ${c.p} · 숨긴 공연 ${c.h}`;b.classList.toggle('chg',chg)});gym()}
+async function sendWidget(how){
+ const c=widgetCode(),copy=async()=>{await navigator.clipboard.writeText(c.code);toast('복사했어요 · 위젯의 클립보드 버튼에 붙여넣어 주세요')};
+ try{if(how==='share'&&navigator.share)await navigator.share({text:c.code});else await copy()}
+ catch(e){if(e.name!=='AbortError')toast('보내지 못했어요. 코드 복사로 해 주세요');return}
+ store.set('tc.sent',c.code);wsend();$('wdlg').close();if(c.cut)toast(`숨긴 공연이 많아 최근 ${c.h}개만 보냈어요`);
 }
+/* ---- 운동 앱에 보내기: 고른 오픈 중 저녁 6시 이후 날짜·시각만 링크 끝에 붙임 (공연 이름은 넣지 않음) ---- */
+const GYM='https://claude.ai/artifact/LyuGFNcLXhWwqNEGB3Z7Mv';
+function gymCode(){const a=E.filter(e=>e.t>='18:00'&&e.d>=TODAY&&picks[eid(e)]).map(e=>(e.d+e.t).replace(/\D/g,''));return '#tk'+[...new Set(a)].sort().slice(0,40).map(x=>'-'+x).join('')}
+function gym(){const c=gymCode(),n=new Set((c.match(/\d{12}/g)||[]).map(x=>x.slice(0,8))).size;document.querySelectorAll('[data-gym]').forEach(a=>{a.href=GYM+c;a.textContent=n?`운동 앱에 보내기 · 저녁 ${n}일`:'운동 앱에 보내기';a.classList.toggle('chg',store.get('tc.gym','#tk')!==c)})}
 function follow(){
  const keys=Object.keys(follows),fut=EV.filter(e=>e.d>=addDay(TODAY,-1)&&follows[show(e)]).sort((a,b)=>at(a)-at(b));
  $('folList').innerHTML=!keys.length?'<div class="empty">아직 관심 공연이 없어요. 오픈 카드의 ☆를 누르면 여기 모이고, 그 공연에 새 오픈이나 변경이 생기면 맨 위에 표시돼요.</div>':
@@ -626,7 +634,9 @@ document.querySelector('.bt').addEventListener('click',e=>{const b=e.target.clos
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-pick]');
  if(p){const id=p.dataset.pick;if(picks[id])delete picks[id];else{const ev=EV.find(x=>eid(x)===id),n=EV.filter(x=>x.d===ev.d&&x.t===ev.t&&picks[eid(x)]).length;if(n>=3){toast('같은 시간대는 3개까지 고를 수 있어요');return}picks[id]=1;toast('맨 위 "내가 고른 오픈"에 넣었어요')}store.set('tc.picks',picks);today();wsend();return}
- if(e.target.closest('[data-wsend]')){sendWidget();return}
+ if(e.target.closest('[data-wsend]')){$('wdlg').showModal();return}
+ const wg=e.target.closest('[data-wgo]');if(wg){wg.dataset.wgo==='close'?$('wdlg').close():sendWidget(wg.dataset.wgo);return}
+ if(e.target.closest('[data-gym]')){store.set('tc.gym',gymCode());setTimeout(gym,300);return}
  const hd=e.target.closest('[data-hide]');
  if(hd){e.preventDefault();hides[hd.dataset.hide]=Date.now();store.set('tc.hide',hides);render();toast('숨겼어요 · 관심 탭 아래 휴지통에서 복원할 수 있어요');return}
  const rs=e.target.closest('[data-restore]');
