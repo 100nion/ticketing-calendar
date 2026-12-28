@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 15:16",
+ "updated": "2026-12-29 03:14",
  "sources": {
   "ml": {
    "ok": true,
@@ -7,7 +7,8 @@
   }
  },
  "log": [
-  "달력: 58건 (새로 6, 변경 0), 뺀 것 15건",
+  "ml: 목록 20건, 상세 15건",
+  "달력: 59건 (새로 1, 변경 0), 뺀 것 11건",
   "알림: NTFY_TOPIC이 아직 없어서 건너뜀"
  ],
  "scheduled": {},
@@ -199,6 +200,11 @@
    "new",
    1798124892142
   ],
+  "a:ml:13561|gen|0": [
+   "2027-01-04 20:00",
+   "new",
+   1798481695518
+  ],
   "a:ml:13553|pre|0": [
    "2027-01-05 19:00",
    "new",
@@ -242,7 +248,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=11100",
    "title": "이지호 정규 1집 〈Jazz Community〉 쇼케이스 티켓 오픈 안내",
    "sole": true,
-   "views": 4620,
+   "views": 4645,
    "d": "2052-10-21",
    "t": "19:00",
    "venue": "",
@@ -254,11 +260,11 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=12495",
    "title": "Sustainable Wave Festival 서스테이너블 웨이브 페스티벌 티켓 오픈 안내",
    "sole": false,
-   "views": 4197,
+   "views": 4438,
    "d": "2062-07-03",
    "t": "10:00",
    "venue": "",
-   "miss": 1
+   "miss": 0
   },
   "ml:12915": {
    "src": "ml",
@@ -266,7 +272,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=12915",
    "title": "변하은 앨범 발매 기념 단독 공연 ‘초원의 집’ 티켓 오픈 안내",
    "sole": true,
-   "views": 2106,
+   "views": 2134,
    "d": "2029-09-28",
    "t": "20:00",
    "venue": "",
@@ -382,7 +388,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13505",
    "title": "2027 ZEROBASEONE WORLD TOUR [INTO THE V] IN SEOUL 티켓 오픈 안내",
    "sole": false,
-   "views": 13192,
+   "views": 14165,
    "venue": "고려대학교 화정체육관",
    "miss": 0,
    "sched": [
@@ -407,7 +413,7 @@
    },
    "d": "2026-12-30",
    "t": "20:00",
-   "detailAt": "2026-12-28T11:28"
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13510": {
    "src": "ml",
@@ -649,7 +655,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13532",
    "title": "뮤지컬 〈두 도시 이야기〉 5차 티켓 오픈 안내",
    "sole": false,
-   "views": 2946,
+   "views": 3270,
    "d": "2026-12-29",
    "t": "11:00",
    "venue": "광림아트센터 BBCH홀",
@@ -668,7 +674,7 @@
     "show": "2026년 11월 11일(수) ~ 2027년 2월 8일(월)",
     "venue": "광림아트센터 BBCH홀"
    },
-   "detailAt": "2026-12-28T11:28"
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13533": {
    "src": "ml",
@@ -676,7 +682,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13533",
    "title": "데카당 단독 콘서트 ‘M/M/R/S’ : 롤링 32주년 기념공연 티켓 오픈 안내",
    "sole": true,
-   "views": 3066,
+   "views": 3441,
    "d": "2026-12-29",
    "t": "20:00",
    "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)",
@@ -694,7 +700,7 @@
     "show": "2027년 01월 30일 (토) 오후 5시",
     "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)"
    },
-   "detailAt": "2026-12-28T11:28"
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13534": {
    "src": "ml",
@@ -702,7 +708,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13534",
    "title": "ORORA〈On My Way (Extended)〉LP 발매 기념 음감회 & 어쿠스틱 라이브 티켓 오픈 안내",
    "sole": true,
-   "views": 3043,
+   "views": 3380,
    "d": "2026-12-29",
    "t": "19:00",
    "venue": "살롱문보우",
@@ -720,7 +726,7 @@
     "show": "2027년1월 23일 토요일 오후 6시",
     "venue": "살롱문보우"
    },
-   "detailAt": "2026-12-28T11:28"
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13536": {
    "src": "ml",
@@ -728,7 +734,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13536",
    "title": "안희수 단독 콘서트 [미움이 이해에 닿기까지] – 부산 티켓 오픈 안내",
    "sole": true,
-   "views": 1541,
+   "views": 1723,
    "d": "2026-12-30",
    "t": "20:00",
    "venue": "",
@@ -740,7 +746,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13537",
    "title": "아나키 컬쳐 단독 콘서트 ‘ANARKI’ : 롤링 32주년 기념공연 티켓 오픈 안내",
    "sole": true,
-   "views": 1613,
+   "views": 1767,
    "d": "2026-12-30",
    "t": "20:00",
    "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)",
@@ -758,7 +764,7 @@
     "show": "2027년 01월 31일 (일) 오후 6시",
     "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)"
    },
-   "detailAt": "2026-12-28T11:28"
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13540": {
    "src": "ml",
@@ -792,7 +798,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13541",
    "title": "CHOSNG LP Release Acoustic Live Concert [이를테면, 사랑 : Say, Love] 티켓 오픈 안내",
    "sole": true,
-   "views": 1963,
+   "views": 2189,
    "d": "2026-12-30",
    "t": "20:00",
    "venue": "톤스튜디오 @마포구 성미산로 64-5",
@@ -810,7 +816,7 @@
     "show": "2027년 1월 16일(토)",
     "venue": "톤스튜디오 @마포구 성미산로 64-5"
    },
-   "detailAt": "2026-12-28T11:28"
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13543": {
    "src": "ml",
@@ -845,7 +851,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13546",
    "title": "먼데이프로젝트 시즌10 LUCKY [달담 X 다양성] 티켓 오픈 안내",
    "sole": true,
-   "views": 1844,
+   "views": 2052,
    "d": "2026-12-30",
    "t": "20:00",
    "venue": "벨르",
@@ -863,7 +869,7 @@
     "show": "2027년 1월 21일 목요일 저녁 8시",
     "venue": "벨르"
    },
-   "detailAt": "2026-12-28T11:28"
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13547": {
    "src": "ml",
@@ -1013,7 +1019,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13553",
    "title": "2027 Hebi 1st CONCERT : PROLOGUE 티켓 오픈 안내",
    "sole": true,
-   "views": 3070,
+   "views": 3705,
    "venue": "올림픽공원 올림픽홀",
    "miss": 0,
    "sched": [
@@ -1034,9 +1040,9 @@
     "show": "2027년 2월 27일(토) 오후 6시/ 28일 (일) 오후 5시",
     "venue": "올림픽공원 올림픽홀"
    },
-   "detailAt": "2026-12-28T11:28",
    "d": "2027-01-07",
-   "t": "19:00"
+   "t": "19:00",
+   "detailAt": "2026-12-29T03:14"
   },
   "ml:13556": {
    "src": "ml",
@@ -1063,6 +1069,163 @@
     "venue": "대흥씨어터"
    },
    "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13559": {
+   "src": "ml",
+   "id": "13559",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13559",
+   "title": "컬러풀 스테이지 #26 아저미, E:ON (이온), 오아베 티켓 오픈 안내",
+   "sole": true,
+   "views": 225,
+   "d": "2026-12-29",
+   "t": "19:00",
+   "venue": "아지토 라이브홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-29",
+     "t": "19:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 21일 (목) 8:00PM",
+    "venue": "아지토 라이브홀"
+   },
+   "detailAt": "2026-12-29T03:14"
+  },
+  "ml:13560": {
+   "src": "ml",
+   "id": "13560",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13560",
+   "title": "V : WAVE [ 브이 : 웨이브 ] 1st Virtual & Sub culture after Party 티켓 오픈 안내",
+   "sole": true,
+   "views": 196,
+   "d": "2026-12-30",
+   "t": "20:00",
+   "venue": "BRST STUDIO 서울 마포구 와우산로18길 30 지1층",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-30",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 21일 18:30",
+    "venue": "BRST STUDIO 서울 마포구 와우산로18길 30 지1층"
+   },
+   "detailAt": "2026-12-29T03:14"
+  },
+  "ml:13561": {
+   "src": "ml",
+   "id": "13561",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13561",
+   "title": "KESSOKUBAND ASIA TOUR 2027 “To Asia.” 추가 좌석 티켓 오픈 안내",
+   "sole": true,
+   "views": 251,
+   "d": "2027-01-04",
+   "t": "20:00",
+   "venue": "KINTEX Hall 1, 2",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2027-01-04",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 5월 8일(토) 오후 7시",
+    "venue": "KINTEX Hall 1, 2"
+   },
+   "detailAt": "2026-12-29T03:14"
+  },
+  "ml:1626": {
+   "src": "ml",
+   "id": "1626",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=1626",
+   "title": "2018 이선희 콘서트 〈Climax〉 전국투어 공연 일정 안내",
+   "sole": false,
+   "views": 18134,
+   "venue": "",
+   "miss": 0,
+   "sched": [],
+   "body": true,
+   "info": {
+    "preWord": false
+   },
+   "detailAt": "2026-12-29T03:14"
+  },
+  "ml:5323": {
+   "src": "ml",
+   "id": "5323",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=5323",
+   "title": "［오픈연기］［나눔팬미팅 with 기프트］티켓 오픈 안내",
+   "sole": false,
+   "views": 4806,
+   "venue": "(추후 별도 공지)",
+   "miss": 0,
+   "sched": [],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "venue": "(추후 별도 공지)"
+   },
+   "detailAt": "2026-12-29T03:14"
+  },
+  "ml:6596": {
+   "src": "ml",
+   "id": "6596",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=6596",
+   "title": "[오픈변경] MMA2022（멜론뮤직어워드）티켓 오픈 안내",
+   "sole": true,
+   "views": 111701,
+   "venue": "고척스카이돔",
+   "miss": 0,
+   "sched": [],
+   "body": true,
+   "info": {
+    "preWord": true,
+    "limit": "회당 1인 2매",
+    "show": "2022년 11월 26일 (토) 오후 6시",
+    "venue": "고척스카이돔"
+   },
+   "detailAt": "2026-12-29T03:14"
+  },
+  "ml:9729": {
+   "src": "ml",
+   "id": "9729",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=9729",
+   "title": "[추후 일정 공지] 뮤지컬 〈웃는 남자〉 2차 티켓 오픈 안내",
+   "sole": false,
+   "views": 5569,
+   "venue": "",
+   "miss": 0,
+   "sched": [],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2025년 1월 9일 (목) - 3월 9일 (일)"
+   },
+   "detailAt": "2026-12-29T03:14"
+  },
+  "ml:9974": {
+   "src": "ml",
+   "id": "9974",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=9974",
+   "title": "[추후 일정 공지] YB - 꿀파티 vol.4 in 춘천 티켓 오픈 안내",
+   "sole": true,
+   "views": 5863,
+   "venue": "",
+   "miss": 0
   }
  },
  "dropped": [
@@ -1102,11 +1265,6 @@
    "클럽·소극장"
   ],
   [
-   "ml:13540",
-   "QUARTER MUSIC OMNIBUS CONCERT: QUANTUM 2027",
-   "클럽·소극장"
-  ],
-  [
    "ml:13541",
    "CHOSNG LP Release Acoustic Live Concert [이를테면, 사랑 : Say, Love]",
    "작은 콘서트"
@@ -1117,29 +1275,14 @@
    "작은 콘서트"
   ],
   [
-   "ml:13547",
-   "코미디게임",
+   "ml:13559",
+   "컬러풀 스테이지 #26 아저미, E:ON (이온), 오아베",
    "작은 콘서트"
   ],
   [
-   "ml:13548",
-   "관객과의전쟁",
+   "ml:13560",
+   "V : WAVE [ 브이 : 웨이브 ] 1st Virtual & Sub culture after Party",
    "작은 콘서트"
-  ],
-  [
-   "ml:13549",
-   "19금 홍콩쇼 (홍대콩트쇼)",
-   "해외 공연"
-  ],
-  [
-   "ml:13550",
-   "코쿤쇼 (KOKOON SHOW)",
-   "작은 콘서트"
-  ],
-  [
-   "ml:13556",
-   "연극 〈게임의 법칙〉",
-   "소극장"
   ]
  ]
 }
