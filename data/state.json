@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-27 23:51",
+ "updated": "2026-12-28 11:28",
  "sources": {
   "ml": {
-   "ok": false,
-   "blocked": "2026-12-25"
+   "ok": true,
+   "n": 20
   }
  },
  "log": [
-  "ml: 접속이 막혀 쉬는 중",
-  "달력: 50건 (새로 0, 변경 0), 뺀 것 5건",
+  "ml: 목록 20건, 상세 16건",
+  "달력: 53건 (새로 3, 변경 0), 뺀 것 15건",
   "알림: NTFY_TOPIC이 아직 없어서 건너뜀"
  ],
  "scheduled": {},
@@ -98,6 +98,11 @@
    "new",
    1798008128854
   ],
+  "a:ml:13552|gen|0": [
+   "2026-12-28 12:00",
+   "new",
+   1798424907365
+  ],
   "c:nol|last|2026-12-28|14:00|로미오와줄리엣": [
    "2026-12-28 14:00",
    "new",
@@ -170,6 +175,11 @@
    "new",
    1798124892142
   ],
+  "a:ml:13553|pre|0": [
+   "2027-01-05 19:00",
+   "new",
+   1798424907365
+  ],
   "c:y24|pre|2027-01-05|20:00|미연팬콘thisismyscene": [
    "2027-01-05 20:00",
    "new",
@@ -182,6 +192,11 @@
    "2027-01-06 20:00",
    "new",
    1798124892142
+  ],
+  "a:ml:13553|gen|0": [
+   "2027-01-07 19:00",
+   "new",
+   1798424907365
   ],
   "c:tl|mem|2027-01-11||용인fc시즌권2차판매": [
    "2027-01-11 "
@@ -203,7 +218,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=11100",
    "title": "이지호 정규 1집 〈Jazz Community〉 쇼케이스 티켓 오픈 안내",
    "sole": true,
-   "views": 4403,
+   "views": 4620,
    "d": "2052-10-21",
    "t": "19:00",
    "venue": "",
@@ -219,7 +234,7 @@
    "d": "2062-07-03",
    "t": "10:00",
    "venue": "",
-   "miss": 0
+   "miss": 1
   },
   "ml:12915": {
    "src": "ml",
@@ -227,7 +242,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=12915",
    "title": "변하은 앨범 발매 기념 단독 공연 ‘초원의 집’ 티켓 오픈 안내",
    "sole": true,
-   "views": 1855,
+   "views": 2106,
    "d": "2029-09-28",
    "t": "20:00",
    "venue": "",
@@ -343,7 +358,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13505",
    "title": "2027 ZEROBASEONE WORLD TOUR [INTO THE V] IN SEOUL 티켓 오픈 안내",
    "sole": false,
-   "views": 7090,
+   "views": 13192,
    "venue": "고려대학교 화정체육관",
    "miss": 0,
    "sched": [
@@ -366,9 +381,9 @@
     "show": "2027년 02월 05일(금) 7:30PM(KST), 2027년 02월 06일(토) 5:00PM(KST)",
     "venue": "고려대학교 화정체육관"
    },
-   "detailAt": "2026-12-22T13:31",
    "d": "2026-12-30",
-   "t": "20:00"
+   "t": "20:00",
+   "detailAt": "2026-12-28T11:28"
   },
   "ml:13510": {
    "src": "ml",
@@ -610,7 +625,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13532",
    "title": "뮤지컬 〈두 도시 이야기〉 5차 티켓 오픈 안내",
    "sole": false,
-   "views": 81,
+   "views": 2946,
    "d": "2026-12-29",
    "t": "11:00",
    "venue": "광림아트센터 BBCH홀",
@@ -629,7 +644,7 @@
     "show": "2026년 11월 11일(수) ~ 2027년 2월 8일(월)",
     "venue": "광림아트센터 BBCH홀"
    },
-   "detailAt": "2026-12-22T13:31"
+   "detailAt": "2026-12-28T11:28"
   },
   "ml:13533": {
    "src": "ml",
@@ -637,7 +652,7 @@
    "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13533",
    "title": "데카당 단독 콘서트 ‘M/M/R/S’ : 롤링 32주년 기념공연 티켓 오픈 안내",
    "sole": true,
-   "views": 58,
+   "views": 3066,
    "d": "2026-12-29",
    "t": "20:00",
    "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)",
@@ -655,7 +670,375 @@
     "show": "2027년 01월 30일 (토) 오후 5시",
     "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)"
    },
-   "detailAt": "2026-12-22T13:31"
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13534": {
+   "src": "ml",
+   "id": "13534",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13534",
+   "title": "ORORA〈On My Way (Extended)〉LP 발매 기념 음감회 & 어쿠스틱 라이브 티켓 오픈 안내",
+   "sole": true,
+   "views": 3043,
+   "d": "2026-12-29",
+   "t": "19:00",
+   "venue": "살롱문보우",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-29",
+     "t": "19:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년1월 23일 토요일 오후 6시",
+    "venue": "살롱문보우"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13536": {
+   "src": "ml",
+   "id": "13536",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13536",
+   "title": "안희수 단독 콘서트 [미움이 이해에 닿기까지] – 부산 티켓 오픈 안내",
+   "sole": true,
+   "views": 1541,
+   "d": "2026-12-30",
+   "t": "20:00",
+   "venue": "",
+   "miss": 0
+  },
+  "ml:13537": {
+   "src": "ml",
+   "id": "13537",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13537",
+   "title": "아나키 컬쳐 단독 콘서트 ‘ANARKI’ : 롤링 32주년 기념공연 티켓 오픈 안내",
+   "sole": true,
+   "views": 1613,
+   "d": "2026-12-30",
+   "t": "20:00",
+   "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-30",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 01월 31일 (일) 오후 6시",
+    "venue": "롤링홀 (서울시 마포구 어울마당로 35, 신보빌딩 B1)"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13540": {
+   "src": "ml",
+   "id": "13540",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13540",
+   "title": "QUARTER MUSIC OMNIBUS CONCERT: QUANTUM 2027 티켓 오픈 안내",
+   "sole": true,
+   "views": 3060,
+   "d": "2026-12-28",
+   "t": "17:00",
+   "venue": "롤링홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "17:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 29일 (금)",
+    "venue": "롤링홀"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13541": {
+   "src": "ml",
+   "id": "13541",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13541",
+   "title": "CHOSNG LP Release Acoustic Live Concert [이를테면, 사랑 : Say, Love] 티켓 오픈 안내",
+   "sole": true,
+   "views": 1963,
+   "d": "2026-12-30",
+   "t": "20:00",
+   "venue": "톤스튜디오 @마포구 성미산로 64-5",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-30",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 16일(토)",
+    "venue": "톤스튜디오 @마포구 성미산로 64-5"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13543": {
+   "src": "ml",
+   "id": "13543",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13543",
+   "title": "KOLLECTIVE, SEOUL 2027 추가회차 티켓 오픈 안내",
+   "sole": true,
+   "views": 4105,
+   "d": "2026-12-28",
+   "t": "20:00",
+   "venue": "올림픽공원 올림픽홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "limit": "1인 4매",
+    "show": "2027년 1월 22일(금) 8PM(KST), 1월 23일(토) 5PM(KST), 1월 24일(일) 5PM(",
+    "venue": "올림픽공원 올림픽홀"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13546": {
+   "src": "ml",
+   "id": "13546",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13546",
+   "title": "먼데이프로젝트 시즌10 LUCKY [달담 X 다양성] 티켓 오픈 안내",
+   "sole": true,
+   "views": 1844,
+   "d": "2026-12-30",
+   "t": "20:00",
+   "venue": "벨르",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-30",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 21일 목요일 저녁 8시",
+    "venue": "벨르"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13547": {
+   "src": "ml",
+   "id": "13547",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13547",
+   "title": "코미디게임 티켓 오픈 안내",
+   "sole": false,
+   "views": 2624,
+   "d": "2026-12-28",
+   "t": "09:00",
+   "venue": "홍대 케이팝스테이지",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "09:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2026년 04월 18일 ~ 오픈런",
+    "venue": "홍대 케이팝스테이지"
+   },
+   "detailAt": "2026-12-28T11:27"
+  },
+  "ml:13548": {
+   "src": "ml",
+   "id": "13548",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13548",
+   "title": "관객과의전쟁 티켓 오픈 안내",
+   "sole": false,
+   "views": 2620,
+   "d": "2026-12-28",
+   "t": "09:00",
+   "venue": "홍대 케이팝스테이지",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "09:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2026년11월08일(일) ~ 오픈런",
+    "venue": "홍대 케이팝스테이지"
+   },
+   "detailAt": "2026-12-28T11:27"
+  },
+  "ml:13549": {
+   "src": "ml",
+   "id": "13549",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13549",
+   "title": "19금 홍콩쇼 (홍대콩트쇼) 티켓 오픈 안내",
+   "sole": false,
+   "views": 2610,
+   "d": "2026-12-28",
+   "t": "09:00",
+   "venue": "",
+   "miss": 0
+  },
+  "ml:13550": {
+   "src": "ml",
+   "id": "13550",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13550",
+   "title": "코쿤쇼 (KOKOON SHOW) 티켓 오픈 안내",
+   "sole": false,
+   "views": 2695,
+   "d": "2026-12-28",
+   "t": "09:00",
+   "venue": "홍대 케이팝스테이지",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "09:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2025년 07월 12일(토) ~ 오픈런",
+    "venue": "홍대 케이팝스테이지"
+   },
+   "detailAt": "2026-12-28T11:27"
+  },
+  "ml:13551": {
+   "src": "ml",
+   "id": "13551",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13551",
+   "title": "2027 에픽하이 콘서트 추가 티켓 오픈 안내",
+   "sole": true,
+   "views": 4335,
+   "d": "2026-12-28",
+   "t": "20:00",
+   "venue": "",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "20:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "pay": "n",
+    "limit": "회차당 1인 4매"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13552": {
+   "src": "ml",
+   "id": "13552",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13552",
+   "title": "김민준 정규 1집 〈Everything Life Holds〉 쇼케이스 티켓 오픈 안내",
+   "sole": true,
+   "views": 2604,
+   "d": "2026-12-28",
+   "t": "12:00",
+   "venue": "톤 스튜디오 서울",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "12:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2027년 1월 9일 토요일 19시 30분",
+    "venue": "톤 스튜디오 서울"
+   },
+   "detailAt": "2026-12-28T11:28"
+  },
+  "ml:13553": {
+   "src": "ml",
+   "id": "13553",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13553",
+   "title": "2027 Hebi 1st CONCERT : PROLOGUE 티켓 오픈 안내",
+   "sole": true,
+   "views": 3070,
+   "venue": "올림픽공원 올림픽홀",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "pre",
+     "d": "2027-01-05",
+     "t": "19:00"
+    },
+    {
+     "k": "open",
+     "d": "2027-01-07",
+     "t": "19:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": true,
+    "show": "2027년 2월 27일(토) 오후 6시/ 28일 (일) 오후 5시",
+    "venue": "올림픽공원 올림픽홀"
+   },
+   "detailAt": "2026-12-28T11:28",
+   "d": "2027-01-07",
+   "t": "19:00"
+  },
+  "ml:13556": {
+   "src": "ml",
+   "id": "13556",
+   "url": "https://ticket.melon.com/csoon/detail.htm?csoonId=13556",
+   "title": "연극 〈게임의 법칙〉 티켓 오픈 안내",
+   "sole": false,
+   "views": 75,
+   "d": "2026-12-28",
+   "t": "11:00",
+   "venue": "대흥씨어터",
+   "miss": 0,
+   "sched": [
+    {
+     "k": "open",
+     "d": "2026-12-28",
+     "t": "11:00"
+    }
+   ],
+   "body": true,
+   "info": {
+    "preWord": false,
+    "show": "2026년 10월22일(목)~2027.1월31일(일)",
+    "venue": "대흥씨어터"
+   },
+   "detailAt": "2026-12-28T11:28"
   }
  },
  "dropped": [
@@ -675,14 +1058,64 @@
    "날짜가 너무 멂"
   ],
   [
-   "ml:13412",
-   "페인터즈 2월",
-   "작은 콘서트"
-  ],
-  [
    "ml:13533",
    "데카당 단독 콘서트 ‘M/M/R/S’ : 롤링 32주년 기념공연",
    "클럽·소극장"
+  ],
+  [
+   "ml:13547",
+   "코미디게임",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13548",
+   "관객과의전쟁",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13549",
+   "19금 홍콩쇼 (홍대콩트쇼)",
+   "해외 공연"
+  ],
+  [
+   "ml:13550",
+   "코쿤쇼 (KOKOON SHOW)",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13556",
+   "연극 〈게임의 법칙〉",
+   "소극장"
+  ],
+  [
+   "ml:13540",
+   "QUARTER MUSIC OMNIBUS CONCERT: QUANTUM 2027",
+   "클럽·소극장"
+  ],
+  [
+   "ml:13534",
+   "ORORA〈On My Way (Extended)〉LP 발매 기념 음감회 & 어쿠스틱 라이브",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13546",
+   "먼데이프로젝트 시즌10 LUCKY [달담 X 다양성]",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13541",
+   "CHOSNG LP Release Acoustic Live Concert [이를테면, 사랑 : Say, Love]",
+   "작은 콘서트"
+  ],
+  [
+   "ml:13537",
+   "아나키 컬쳐 단독 콘서트 ‘ANARKI’ : 롤링 32주년 기념공연",
+   "클럽·소극장"
+  ],
+  [
+   "ml:13536",
+   "안희수 단독 콘서트 [미움이 이해에 닿기까지] – 부산",
+   "지방 공연"
   ]
  ]
 }
