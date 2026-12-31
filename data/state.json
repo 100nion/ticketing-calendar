@@ -1,21 +1,18 @@
 {
- "updated": "2026-12-31 12:10",
+ "updated": "2027-01-01 00:48",
  "sources": {
   "ml": {
    "ok": false,
-   "blocked": "2026-12-29"
+   "blocked": "2027-01-01"
   }
  },
  "log": [
-  "ml: 접속이 막혀 쉬는 중",
-  "달력: 59건 (새로 0, 변경 0), 뺀 것 3건",
+  "ml: 실패 — page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://ticket.melon.com/csoon/index.htm#orderType=2&pageIndex=1&schGcode=GENRE_ALL&schText=&schDt= (응답 423)",
+  "달력: 58건 (새로 0, 변경 0), 뺀 것 3건",
   "알림: NTFY_TOPIC이 아직 없어서 건너뜀"
  ],
  "scheduled": {},
  "sig": {
-  "c:ml|pre|2026-12-17|20:00|artbeat1st팬": [
-   "2026-12-17 20:00"
-  ],
   "c:y24|open|2026-12-18|20:00|이채연1stlevitate": [
    "2026-12-18 20:00"
   ],
